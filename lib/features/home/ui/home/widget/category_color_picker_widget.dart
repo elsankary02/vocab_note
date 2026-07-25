@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:note_app/core/theme/app_colors.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
-import 'package:note_app/features/home/logic/write_cubit/write_data_cubit.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/utils/extensions/extension.dart';
+import '../../../logic/write_cubit/write_data_cubit.dart';
 
 class CategoryColorPickerWidget extends StatefulWidget {
   final int colorCode;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
+import '../utils/extensions/extension.dart';
 
 ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnakBarMessage(
   BuildContext context, {

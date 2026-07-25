@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:note_app/features/home/logic/write_cubit/write_data_cubit.dart';
+import '../../../logic/write_cubit/write_data_cubit.dart';
 
 import '../../../../../core/components/default_text_form_feild.dart';
 

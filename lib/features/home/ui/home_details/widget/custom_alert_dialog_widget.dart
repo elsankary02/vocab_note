@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:note_app/features/home/ui/home/widget/alert_dialog_widget.dart';
-import 'package:note_app/features/home/ui/home/widget/done_btn_widget.dart';
+import '../../home/widget/alert_dialog_widget.dart';
+import '../../home/widget/done_btn_widget.dart';
 
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/utils/extensions/extension.dart';
