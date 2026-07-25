@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:note_app/core/router/router.dart';
 import 'package:note_app/core/router/routes.dart';
+import 'package:note_app/core/utils/constants/app_string.dart';
 
 import '../../core/utils/constants/app_images.dart';
 import '../../core/utils/extensions/extension.dart';
@@ -56,6 +57,7 @@ class _SplashPageState extends State<SplashPage> {
                   textAlign: TextAlign.center,
                   style: context.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
+                    fontFamily: AppString.pacifico,
                     color: context.onSurface,
                   ),
                 ),
