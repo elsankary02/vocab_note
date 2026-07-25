@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:note_app/core/router/router.dart';
+import 'package:note_app/core/router/routes.dart';
 
-import '../../core/router/router.dart';
-import '../../core/router/routes.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/utils/constants/app_images.dart';
 import '../../core/utils/extensions/extension.dart';
 
@@ -22,7 +21,7 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   void _navigateDelayed() async {
-    await Future.delayed(const Duration(seconds: 3), () {
+    await Future.delayed(const Duration(seconds: 2), () {
       router.replaceNamed(Routes.homePage);
     });
   }
@@ -30,24 +29,39 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primary,
-
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 220,
-              child: Text(
-                "emptyWordsMessage".tr(),
-                style: context.textTheme.headlineLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "emptyWordsMessage".tr(),
+                  style: context.textTheme.headlineLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.onSurface,
+                  ),
                 ),
-              ),
+
+                Image.asset(
+                  AppImages.vocabNoteNativeSplash,
+                  height: 300,
+                  width: 300,
+                  fit: BoxFit.cover,
+                ),
+
+                Text(
+                  "VocabNote",
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.onSurface,
+                  ),
+                ),
+              ],
             ),
-            Image.asset(AppImages.splashLogo, height: 270, width: 300),
-          ],
+          ),
         ),
       ),
     );

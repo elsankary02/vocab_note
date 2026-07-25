@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../utils/constants/app_string.dart';
 import 'app_colors.dart';
@@ -8,7 +9,7 @@ class AppThemes {
     useMaterial3: true,
     brightness: Brightness.light,
     primaryColor: AppColors.primary,
-    fontFamily: AppString.sofiaPro,
+    fontFamily: AppString.cairo,
     scaffoldBackgroundColor: AppColors.white,
     colorScheme: const ColorScheme.light(
       primary: AppColors.primary,
@@ -52,6 +53,11 @@ class AppThemes {
       foregroundColor: AppColors.black,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
       titleTextStyle: TextStyle(
         fontSize: 22,
         color: AppColors.black,
@@ -71,7 +77,7 @@ class AppThemes {
     brightness: Brightness.dark,
     primaryColor: AppColors.primary,
     useMaterial3: true,
-    fontFamily: AppString.sofiaPro,
+    fontFamily: AppString.cairo,
     scaffoldBackgroundColor: AppColors.black,
     colorScheme: const ColorScheme.dark(
       primary: AppColors.primary,
@@ -115,6 +121,11 @@ class AppThemes {
       foregroundColor: AppColors.white,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
       titleTextStyle: TextStyle(
         fontSize: 22,
         color: AppColors.white,

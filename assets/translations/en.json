@@ -1,5 +1,5 @@
 {
-  "vocabularyNotes": "Vocabulary Notes",
+  "vocabularyNotes": "VocabNote",
   "allWords": "All Words",
   "wordDetails": "Word Details",
   "word": "Word",
@@ -16,7 +16,6 @@
   "sortingType": "Sorting Type",
   "ascending": "Ascending",
   "descending": "Descending",
-  "emptyWordsMessage": "Add your first word and grow your vocabulary.",
   "Test": "Test",
   "addNewWord": "Add New Word",
   "selectColor": "Category Color:",
@@ -30,5 +29,6 @@
   "new_similar_word": "New Similar Word",
   "new_example": "New Example",
   "add_example": "Add Example",
-  "add_similar": "Add Similar"
+  "add_similar": "Add Similar",
+  "emptyWordsMessage": "Add your first word.\nGrow your vocabulary."
 }

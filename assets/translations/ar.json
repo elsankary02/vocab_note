@@ -16,7 +16,6 @@
   "sortingType": "نوع الترتيب",
   "ascending": "تصاعدي",
   "descending": "تنازلي",
-  "emptyWordsMessage": "أضف أول كلمة وابدأ في تنمية مفرداتك.",
   "Test": "إختبار",
   "addNewWord": "إضافة كلمة جديدة",
   "selectColor": "اختر لون الفئة :",
@@ -30,5 +29,6 @@
   "new_similar_word": "كلمة مشابهة جديدة",
   "new_example": "مثال جديد",
   "add_example": "إضافة مثال",
-  "add_similar": "إضافة كلمة شبيهة"
+  "add_similar": "إضافة كلمة شبيهة",
+  "emptyWordsMessage": "أضف كلمتك الأولى.\nطوّر حصيلتك اللغوية."
 }

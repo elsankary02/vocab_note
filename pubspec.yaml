@@ -40,11 +40,18 @@ dependencies:
   flutter_svg: ^2.3.0
   easy_localization: ^3.0.8
   flutter_bloc: ^9.1.1
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/images/launcher_icons.jpeg"
+  min_sdk_android: 21
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
@@ -85,11 +92,29 @@ flutter:
         - asset: assets/fonts/pacifico/Pacifico-Regular.ttf
     - family: SofiaSans
       fonts:
-        - asset: assets/fonts/sofia_sans/SofiaSans-Bold.ttf
+        - asset: assets/fonts/sofia_sans/SofiaSans-Regular.ttf
           weight: 400
         - asset: assets/fonts/sofia_sans/SofiaSans-Medium.ttf
           weight: 500
         - asset: assets/fonts/sofia_sans/SofiaSans-Bold.ttf
           weight: 700
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/cairo/Cairo-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/cairo/Cairo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/cairo/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/cairo/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/cairo/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/cairo/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/cairo/Cairo-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/cairo/Cairo-Black.ttf
+          weight: 900
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
