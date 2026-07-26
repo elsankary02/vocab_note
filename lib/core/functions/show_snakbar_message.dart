@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../utils/extensions/extension.dart';
 
 ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnakBarMessage(
