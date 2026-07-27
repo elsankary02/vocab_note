@@ -1,8 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:note_app/core/enums/enums.dart';
 
-import '../../../../core/enums/sortedby.dart';
-import '../../../../core/enums/sorting_type.dart';
 import '../../../../core/utils/constants/app_string.dart';
 import '../../data/model/word_model.dart';
 

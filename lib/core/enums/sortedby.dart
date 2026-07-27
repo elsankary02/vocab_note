@@ -1,1 +1,0 @@
-enum SortedBy { time, wordLength }
