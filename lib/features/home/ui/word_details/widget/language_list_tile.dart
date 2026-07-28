@@ -3,12 +3,12 @@ import 'package:note_app/features/home/data/model/word_model.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 
-class LanguageCategoryListTile extends StatelessWidget {
+class LanguageListTile extends StatelessWidget {
   final WordModel wordModel;
   final String? languageCode;
   final Widget? trailing;
   final VoidCallback? onPressed;
-  const LanguageCategoryListTile({
+  const LanguageListTile({
     super.key,
     this.trailing,
     this.onPressed,

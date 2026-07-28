@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:note_app/features/home/data/model/word_model.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
-import '../widget/language_category_list_tile.dart';
-import '../widget/localized_input_dialog.dart';
+import '../widget/custom_input_dialog_widget.dart';
+import '../widget/language_list_tile.dart';
 import '../widget/section_header_add_button.dart';
 
 class WordDetailsPage extends StatelessWidget {
@@ -40,7 +40,7 @@ class WordDetailsPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: context.h * 0.01),
-                LanguageCategoryListTile(wordModel: wordModel),
+                LanguageListTile(wordModel: wordModel),
               ],
             ),
           ),
@@ -58,10 +58,11 @@ class WordDetailsPage extends StatelessWidget {
                   onTap: () => showDialog(
                     context: context,
                     builder: (context) {
-                      return LocalizedInputDialog(
+                      return CustomInputDialogWidget(
                         title: "add_similar".tr(),
                         labelText: "new_similar_word".tr(),
                         colorCode: wordModel.colorCode,
+
                         onSubmit: () {},
                       );
                     },
@@ -83,7 +84,7 @@ class WordDetailsPage extends StatelessWidget {
                   style: titleStyle,
                   onTap: () => showDialog(
                     context: context,
-                    builder: (context) => LocalizedInputDialog(
+                    builder: (context) => CustomInputDialogWidget(
                       title: "add_example".tr(),
                       labelText: "new_example".tr(),
                       onSubmit: () {},

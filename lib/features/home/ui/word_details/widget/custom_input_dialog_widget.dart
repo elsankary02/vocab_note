@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:note_app/features/home/ui/home/widget/dialog_actions_row_widget.dart';
 import 'package:note_app/features/home/ui/home/widget/header_dialog_widget.dart';
@@ -5,12 +6,12 @@ import 'package:note_app/features/home/ui/home/widget/header_dialog_widget.dart'
 import '../../../../../core/utils/extensions/extension.dart';
 import '../../home/widget/text_form_field_widget.dart';
 
-class LocalizedInputDialog extends StatefulWidget {
+class CustomInputDialogWidget extends StatefulWidget {
   final String title;
   final String labelText;
   final int colorCode;
   final VoidCallback? onSubmit;
-  const LocalizedInputDialog({
+  const CustomInputDialogWidget({
     super.key,
     required this.title,
     required this.labelText,
@@ -19,10 +20,11 @@ class LocalizedInputDialog extends StatefulWidget {
   });
 
   @override
-  State<LocalizedInputDialog> createState() => _LocalizedInputDialogState();
+  State<CustomInputDialogWidget> createState() =>
+      _CustomInputDialogWidgetState();
 }
 
-class _LocalizedInputDialogState extends State<LocalizedInputDialog> {
+class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
   final _formKey = GlobalKey<FormState>();
   final textController = TextEditingController();
   @override
@@ -31,7 +33,6 @@ class _LocalizedInputDialogState extends State<LocalizedInputDialog> {
     super.dispose();
   }
 
-  int selectedLanguageIndex = 0;
   @override
   Widget build(BuildContext context) {
     final h20 = context.h * 0.02;
@@ -55,8 +56,8 @@ class _LocalizedInputDialogState extends State<LocalizedInputDialog> {
               TextFormFieldWidget(
                 textController: textController,
                 labelText: widget.labelText,
-                validatorIsEmpty: '',
-                validatorLength: '',
+                validatorIsEmpty: 'field_required'.tr(),
+                validatorLength: 'min_length_error'.tr(),
               ),
             ],
           ),

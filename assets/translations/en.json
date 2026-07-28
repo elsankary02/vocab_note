@@ -33,5 +33,7 @@
   "emptyWordsMessage": "Add your first word.\nGrow your vocabulary.",
   "cancel": "Cancel",
   "noWordsFound": "No Words Added Yet",
-  "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary."
+  "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary.",
+  "field_required": "This field is required",
+  "min_length_error": "Text must be at least 2 characters long"
 }
