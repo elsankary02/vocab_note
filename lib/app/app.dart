@@ -7,14 +7,14 @@ import '../core/theme/app_themes.dart';
 import '../features/home/logic/read_cubit/read_data_cubit.dart';
 import '../features/home/logic/write_cubit/write_data_cubit.dart';
 
-class NoteApp extends StatelessWidget {
-  const NoteApp({super.key});
+class VocabNote extends StatelessWidget {
+  const VocabNote({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => ReadDataCubit()),
+        BlocProvider(create: (context) => ReadDataCubit()..getWords()),
         BlocProvider(create: (context) => WriteDataCubit()),
       ],
       child: MaterialApp.router(

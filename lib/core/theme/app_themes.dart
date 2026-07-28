@@ -18,37 +18,37 @@ class AppThemes {
       onPrimary: AppColors.white,
       onSurface: AppColors.lightThemeTitle,
     ),
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: AppColors.fillWhite,
     ),
-    textTheme: TextTheme(
+    textTheme: const TextTheme(
       // display
-      displayLarge: const TextStyle(fontSize: 57),
-      displayMedium: const TextStyle(fontSize: 45),
-      displaySmall: const TextStyle(fontSize: 36),
+      displayLarge: TextStyle(fontSize: 57),
+      displayMedium: TextStyle(fontSize: 45),
+      displaySmall: TextStyle(fontSize: 36),
 
       // headline
-      headlineLarge: const TextStyle(fontSize: 32),
-      headlineMedium: const TextStyle(fontSize: 28),
-      headlineSmall: const TextStyle(fontSize: 24),
+      headlineLarge: TextStyle(fontSize: 32),
+      headlineMedium: TextStyle(fontSize: 28),
+      headlineSmall: TextStyle(fontSize: 24),
 
       // title
-      titleLarge: const TextStyle(fontSize: 22),
-      titleMedium: const TextStyle(fontSize: 16),
-      titleSmall: const TextStyle(fontSize: 14),
+      titleLarge: TextStyle(fontSize: 22),
+      titleMedium: TextStyle(fontSize: 16),
+      titleSmall: TextStyle(fontSize: 14),
 
       // Label
-      labelLarge: const TextStyle(fontSize: 14),
-      labelMedium: const TextStyle(fontSize: 12),
-      labelSmall: const TextStyle(fontSize: 11),
+      labelLarge: TextStyle(fontSize: 14),
+      labelMedium: TextStyle(fontSize: 12),
+      labelSmall: TextStyle(fontSize: 11),
 
       // body
-      bodyLarge: const TextStyle(fontSize: 16),
-      bodyMedium: const TextStyle(fontSize: 14),
-      bodySmall: const TextStyle(fontSize: 12),
+      bodyLarge: TextStyle(fontSize: 16),
+      bodyMedium: TextStyle(fontSize: 14),
+      bodySmall: TextStyle(fontSize: 12),
     ),
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.white,
       foregroundColor: AppColors.black,
       elevation: 0,
@@ -66,7 +66,6 @@ class AppThemes {
       ),
       centerTitle: true,
     ),
-
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: AppColors.primary,
       foregroundColor: AppColors.white,
@@ -86,37 +85,37 @@ class AppThemes {
       onPrimary: AppColors.white,
       onSurface: AppColors.darkThemeTitle,
     ),
-    inputDecorationTheme: InputDecorationTheme(
+    inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: AppColors.fillBlack,
     ),
-    textTheme: TextTheme(
+    textTheme: const TextTheme(
       // display
-      displayLarge: const TextStyle(fontSize: 57),
-      displayMedium: const TextStyle(fontSize: 45),
-      displaySmall: const TextStyle(fontSize: 36),
+      displayLarge: TextStyle(fontSize: 57),
+      displayMedium: TextStyle(fontSize: 45),
+      displaySmall: TextStyle(fontSize: 36),
 
       // headline
-      headlineLarge: const TextStyle(fontSize: 32),
-      headlineMedium: const TextStyle(fontSize: 28),
-      headlineSmall: const TextStyle(fontSize: 24),
+      headlineLarge: TextStyle(fontSize: 32),
+      headlineMedium: TextStyle(fontSize: 28),
+      headlineSmall: TextStyle(fontSize: 24),
 
       // title
-      titleLarge: const TextStyle(fontSize: 22),
-      titleMedium: const TextStyle(fontSize: 16),
-      titleSmall: const TextStyle(fontSize: 14),
+      titleLarge: TextStyle(fontSize: 22),
+      titleMedium: TextStyle(fontSize: 16),
+      titleSmall: TextStyle(fontSize: 14),
 
       // Label
-      labelLarge: const TextStyle(fontSize: 14),
-      labelMedium: const TextStyle(fontSize: 12),
-      labelSmall: const TextStyle(fontSize: 11),
+      labelLarge: TextStyle(fontSize: 14),
+      labelMedium: TextStyle(fontSize: 12),
+      labelSmall: TextStyle(fontSize: 11),
 
       // body
-      bodyLarge: const TextStyle(fontSize: 16),
-      bodyMedium: const TextStyle(fontSize: 14),
-      bodySmall: const TextStyle(fontSize: 12),
+      bodyLarge: TextStyle(fontSize: 16),
+      bodyMedium: TextStyle(fontSize: 14),
+      bodySmall: TextStyle(fontSize: 12),
     ),
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.black,
       foregroundColor: AppColors.white,
       elevation: 0,

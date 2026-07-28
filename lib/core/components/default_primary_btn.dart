@@ -11,6 +11,8 @@ class DefaultPrimaryBtn extends StatelessWidget {
   final double? width, height;
   final Color? backgroundColor, disabledBackgroundColor;
   final BorderRadius? borderRadius;
+  final EdgeInsetsGeometry? padding;
+  final BorderSide side;
 
   const DefaultPrimaryBtn({
     super.key,
@@ -24,6 +26,8 @@ class DefaultPrimaryBtn extends StatelessWidget {
     this.backgroundColor = AppColors.secondary,
     this.borderRadius,
     this.disabledBackgroundColor = AppColors.secondary,
+    this.padding,
+    this.side = BorderSide.none,
   });
 
   @override
@@ -31,12 +35,16 @@ class DefaultPrimaryBtn extends StatelessWidget {
     return SizedBox(
       width: width,
       height: height,
+
       child: ElevatedButton(
         onPressed: isLoading ? null : onTap,
+
         style: ElevatedButton.styleFrom(
+          padding: padding,
           backgroundColor: backgroundColor,
           disabledBackgroundColor: disabledBackgroundColor,
           shape: RoundedRectangleBorder(
+            side: side,
             borderRadius: borderRadius ?? BorderRadius.circular(20),
           ),
         ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 abstract class AppColors {
-  static const Color primary = Color(0xFF485BA7);
-  static const Color secondary = Color(0xFFFF8D28);
+  // Updated primary to match logo blue (#255B96) and secondary to match logo green (#519349)
+  static const Color primary = Color(0xFF255B96);
+  static const Color secondary = Color(0xFF519349);
 
   static const Color transparent = Colors.transparent;
   static const Color black = Color(0xFF000000);
@@ -15,24 +16,51 @@ abstract class AppColors {
 
   static const Color fillBlack = Color(0xFF1f1f1f);
   static const Color fillWhite = Color(0xFFf3f5f8);
+  // 1. Teal
+  static const Color teal = Color(0xFF38A3A5);
+  static const Color tealSurface = Color(0xFFE8F6F6);
 
-  static const Color note1 = Color(0xFF4FB49C); // Teal
-  static const Color note2 = Color(0xFF5B8DEF); // Soft Blue
-  static const Color note3 = Color(0xFF6C63D9); // Indigo
-  static const Color note4 = Color(0xFF8B5CF6); // Violet
-  static const Color note5 = Color(0xFFEC6FA9); // Rose
-  static const Color note6 = Color(0xFFF08A5D); // Coral Orange
-  static const Color note7 = Color(0xFFD4A017); // Mustard
-  static const Color note8 = Color(0xFF6FAF8F); // Sage Green
-  static const Color note9 = Color(0xFF2CB1BC); // Cyan
-  static const Color note10 = Color(0xFF2F9E73); // Emerald
-  static const Color note11 = Color(0xFF4C6EF5); // Denim Blue
-  static const Color note12 = Color(0xFFB76DDC); // Lavender
+  // 2. Soft Blue
+  static const Color softBlue = Color(0xFF4A7DFF);
+  static const Color softBlueSurface = Color(0xFFEEF3FF);
 
-  static const Color note13 = Color(0xFF9C6644); // Brown
-  static const Color note14 = Color(0xFF577590); // Slate Blue
-  static const Color note15 = Color(0xFF43AA8B); // Mint
-  static const Color note16 = Color(0xFFF28482); // Salmon
-  static const Color note17 = Color(0xFF90BE6D); // Lime Green
-  static const Color note18 = Color(0xFF7B6CF6); // Periwinkle
+  // 3. Indigo
+  static const Color indigo = Color(0xFF635BFF);
+  static const Color indigoSurface = Color(0xFFF0EFFF);
+
+  // 4. Violet
+  static const Color violet = Color(0xFF8B5CF6);
+  static const Color violetSurface = Color(0xFFF5F3FF);
+
+  // 5. Rose / Pink
+  static const Color rose = Color(0xFFF43F5E);
+  static const Color roseSurface = Color(0xFFFFF1F2);
+
+  // 6. Coral Orange
+  static const Color coral = Color(0xFFFB923C);
+  static const Color coralSurface = Color(0xFFFFF7ED);
+
+  // 7. Warm Amber / Yellow
+  static const Color amber = Color(0xFFF59E0B);
+  static const Color amberSurface = Color(0xFFFEF3C7);
+
+  // 8. Sage Green
+  static const Color sage = Color(0xFF10B981);
+  static const Color sageSurface = Color(0xFFECFDF5);
+
+  // 9. Cyan
+  static const Color cyan = Color(0xFF06B6D4);
+  static const Color cyanSurface = Color(0xFFCFFAFE);
+
+  // 10. Slate / Steel
+  static const Color slate = Color(0xFF64748B);
+  static const Color slateSurface = Color(0xFFF1F5F9);
+
+  // 11. Lavender
+  static const Color lavender = Color(0xFFA855F7);
+  static const Color lavenderSurface = Color(0xFFFAF5FF);
+
+  // 12. Warm Brown
+  static const Color warmBrown = Color(0xFFB45309);
+  static const Color warmBrownSurface = Color(0xFFFEF3C7);
 }

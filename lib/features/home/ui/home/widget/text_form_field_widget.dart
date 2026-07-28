@@ -6,29 +6,29 @@ import '../../../logic/write_cubit/write_data_cubit.dart';
 
 class TextFormFieldWidget extends StatelessWidget {
   final TextEditingController textController;
-  final String lable, validatorOne, validatorTwo;
+  final String labelText, validatorIsEmpty, validatorLength;
   const TextFormFieldWidget({
     super.key,
     required this.textController,
-    required this.lable,
-    required this.validatorOne,
-    required this.validatorTwo,
+    required this.labelText,
+    required this.validatorIsEmpty,
+    required this.validatorLength,
   });
 
   @override
   Widget build(BuildContext context) {
     return DefaultTextFormField(
-      labelText: lable,
+      labelText: labelText,
       controller: textController,
       onChanged: (value) =>
           context.read<WriteDataCubit>().updateText(text: value),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return validatorOne;
+          return validatorIsEmpty;
         }
 
         if (value.trim().length < 2) {
-          return validatorTwo;
+          return validatorLength;
         }
 
         return null;

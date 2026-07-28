@@ -22,14 +22,7 @@ class SectionHeaderAddButton extends StatelessWidget {
         Text(title, style: style),
         GestureDetector(
           onTap: onTap,
-          child: Container(
-            decoration: BoxDecoration(
-              // color: note.color,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-            child: Icon(Icons.add, color: context.onSurface),
-          ),
+          child: Icon(Icons.add, color: context.onSurface),
         ),
       ],
     );

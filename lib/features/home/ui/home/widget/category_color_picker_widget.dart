@@ -94,23 +94,23 @@ class CategoryColorItem extends StatelessWidget {
   }
 }
 
-final List<int> _categoryColors = [
-  0xFF4FB49C,
-  0xFF5B8DEF,
-  0xFF6C63D9,
-  0xFF8B5CF6,
-  0xFFEC6FA9,
-  0xFFF08A5D,
-  0xFFD4A017,
-  0xFF6FAF8F,
-  0xFF2CB1BC,
-  0xFF2F9E73,
-  0xFF4C6EF5,
-  0xFFB76DDC,
-  0xFF9C6644,
-  0xFF577590,
-  0xFF43AA8B,
-  0xFFF28482,
-  0xFF90BE6D,
-  0xFF7B6CF6,
+final List<int> _categoryColors = const [
+  0xFF38A3A5, // Teal
+  0xFF4A7DFF, // Soft Blue
+  0xFF635BFF, // Indigo
+  0xFF8B5CF6, // Violet
+  0xFFF43F5E, // Rose / Pink
+  0xFFFB923C, // Coral Orange
+  0xFFF59E0B, // Amber / Yellow
+  0xFF10B981, // Sage Green
+  0xFF06B6D4, // Cyan
+  0xFF2F9E73, // Emerald
+  0xFF4C6EF5, // Denim Blue
+  0xFFA855F7, // Lavender
+  0xFFB45309, // Warm Brown
+  0xFF64748B, // Slate Blue
+  0xFF43AA8B, // Mint
+  0xFFF28482, // Soft Salmon
+  0xFF90BE6D, // Lime Green
+  0xFF7B6CF6, // Periwinkle
 ];

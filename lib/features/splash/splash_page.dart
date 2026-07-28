@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:note_app/core/router/router.dart';
 import 'package:note_app/core/router/routes.dart';
+import 'package:note_app/core/utils/constants/app_lotties.dart';
 import 'package:note_app/core/utils/constants/app_string.dart';
 
 import '../../core/utils/constants/app_images.dart';
@@ -21,8 +23,15 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(const AssetImage(AppImages.vocabNoteNativeSplash), context);
+  }
+
   void _navigateDelayed() async {
-    await Future.delayed(const Duration(seconds: 2), () {
+    await Future.delayed(const Duration(seconds: 3), () {
+      if (!mounted) return;
       router.replaceNamed(Routes.homePage);
     });
   }
@@ -45,12 +54,7 @@ class _SplashPageState extends State<SplashPage> {
                   ),
                 ),
 
-                Image.asset(
-                  AppImages.vocabNoteNativeSplash,
-                  height: 300,
-                  width: 300,
-                  fit: BoxFit.cover,
-                ),
+                Lottie.asset(AppLotties.writePaper),
 
                 Text(
                   "VocabNote",

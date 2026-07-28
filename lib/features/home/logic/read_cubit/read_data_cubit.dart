@@ -9,8 +9,8 @@ part 'read_data_state.dart';
 
 class ReadDataCubit extends Cubit<ReadDataState> {
   ReadDataCubit() : super(ReadDataInitial());
-  final box = Hive.box(AppString.wordsBox);
 
+  Box get box => Hive.box(AppString.wordsBox);
   SortedBy sortedBy = SortedBy.time;
   SortingType sortingType = SortingType.descending;
 

@@ -1,14 +1,18 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../utils/extensions/extension.dart';
 
 class CustomWordsBtn extends StatelessWidget {
   final VoidCallback? onTap;
-  final String? title;
-  final Color? color;
-  const CustomWordsBtn({super.key, this.onTap, this.title, this.color});
+  final String title;
+  final int colorCode;
+
+  const CustomWordsBtn({
+    super.key,
+    this.onTap,
+    required this.title,
+    required this.colorCode,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,19 +20,19 @@ class CustomWordsBtn extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: color ?? AppColors.note1,
+          color: Color(colorCode),
           borderRadius: BorderRadius.circular(15),
         ),
         child: Center(
           child: Text(
-            title ?? "Test".tr(),
-            maxLines: 4,
-            overflow: .ellipsis,
+            title,
+            textAlign: TextAlign.center,
             style: context.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.white,
+              color: context.onSurface,
             ),
-            textAlign: TextAlign.center,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ),

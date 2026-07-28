@@ -21,7 +21,7 @@
   "selectColor": "Category Color:",
   "selectLanguage": "Category Language:",
   "enterWord": "Enter a new word",
-  "Done": "Done",
+  "done": "Done",
   "wordRequired": "Please enter a word",
   "wordTooShort": "The word must contain at least 2 characters",
   "word_details": "Word Details",
@@ -30,5 +30,8 @@
   "new_example": "New Example",
   "add_example": "Add Example",
   "add_similar": "Add Similar",
-  "emptyWordsMessage": "Add your first word.\nGrow your vocabulary."
+  "emptyWordsMessage": "Add your first word.\nGrow your vocabulary.",
+  "cancel": "Cancel",
+  "noWordsFound": "No Words Added Yet",
+  "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary."
 }

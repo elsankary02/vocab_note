@@ -134,11 +134,15 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
               color: context.onSurface.withAlpha(75),
             ),
         enabledBorder: _outlineInputBorder(
-          color: widget.enabledBorderColor ?? context.theme.colorScheme.surface,
+          color:
+              widget.enabledBorderColor ??
+              context.onSurface.withValues(alpha: 0.15),
           radius: widget.radius,
         ),
         focusedBorder: _outlineInputBorder(
-          color: widget.focusedBorderColor ?? context.theme.colorScheme.surface,
+          color:
+              widget.focusedBorderColor ??
+              context.onSurface.withValues(alpha: 0.15),
 
           radius: widget.radius,
         ),

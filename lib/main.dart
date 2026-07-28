@@ -13,13 +13,15 @@ void main() async {
 
   await Hive.initFlutter();
   Hive.registerAdapter(WordTypeAdapter());
+  // await Hive.deleteBoxFromDisk(AppString.wordsBox);
   await Hive.openBox(AppString.wordsBox);
+
   runApp(
     EasyLocalization(
       supportedLocales: [Locale('en'), Locale('ar')],
       path: AppString.translationsPath,
       fallbackLocale: const Locale('en'),
-      child: NoteApp(),
+      child: VocabNote(),
     ),
   );
 }

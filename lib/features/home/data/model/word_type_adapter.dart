@@ -24,7 +24,7 @@ class WordTypeAdapter extends TypeAdapter<WordModel> {
   void write(BinaryWriter writer, WordModel obj) {
     writer.writeInt(obj.indexAtDatabase);
     writer.writeString(obj.text);
-    writer.write(obj.colorCode);
+    writer.writeInt(obj.colorCode);
     writer.writeBool(obj.isArabic);
     writer.writeStringList(obj.arSimilarWords);
     writer.writeStringList(obj.enSimilarWords);

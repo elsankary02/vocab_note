@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -10,7 +9,7 @@ part 'write_data_state.dart';
 class WriteDataCubit extends Cubit<WriteDataState> {
   WriteDataCubit() : super(WriteDataInitial());
 
-  final Box box = Hive.box(AppString.wordsBox);
+  Box get box => Hive.box(AppString.wordsBox);
   String text = "";
   bool isArabic = true;
   int colorCode = 0xFF4FB49C;
@@ -30,74 +29,74 @@ class WriteDataCubit extends Cubit<WriteDataState> {
     emit(WriteDataSuccess());
   }
 
-  void addSimilarWord(int indexAtDatabase) {
-    _tryCatch(
-      callMethod: () {
+  Future<void> addSimilarWord(int indexAtDatabase) async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].addSimilarWord(
           text,
           isArabic,
         );
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage: "We have problem when we Add Similar Word, please try again",
     );
   }
 
-  void deleteSimilarWord(
+  Future<void> deleteSimilarWord(
     int indexAtDatabase,
     int indexAtSimilarWord,
     bool isArabicSimilarWord,
-  ) {
-    _tryCatch(
-      callMethod: () {
+  ) async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].removeSimilarWord(
           indexAtSimilarWord,
           isArabicSimilarWord,
         );
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage:
           "We have problem when we Delete Similar Word, please try again",
     );
   }
 
-  void addExample(int indexAtDatabase) {
-    _tryCatch(
-      callMethod: () {
+  Future<void> addExample(int indexAtDatabase) async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].addExample(
           text,
           isArabic,
         );
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage: "We have problem when we Add Example, please try again",
     );
   }
 
-  void deleteExample(
+  Future<void> deleteExample(
     int indexAtDatabase,
     int indexAtExample,
     bool isArExample,
-  ) {
-    _tryCatch(
-      callMethod: () {
+  ) async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].removeExample(
           indexAtExample,
           isArExample,
         );
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage: "We have problem when we Delete Example, please try again",
     );
   }
 
-  void addWord() {
-    _tryCatch(
-      callMethod: () {
+  Future<void> addWord() async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words.add(
           WordModel(
@@ -107,41 +106,41 @@ class WriteDataCubit extends Cubit<WriteDataState> {
             isArabic: isArabic,
           ),
         );
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage: "We have problem when we Add word, please try again",
     );
   }
 
-  void deleteWord(int indexAtDatabase) {
-    _tryCatch(
-      callMethod: () {
+  Future<void> deleteWord(int indexAtDatabase) async {
+    await _tryCatch(
+      callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
         words.removeAt(indexAtDatabase);
         for (var i = indexAtDatabase; i < words.length; i++) {
           words[i] = words[i].decrementIndexAtDatabase();
         }
-        _boxputData(words);
+        await _boxputData(words);
       },
       errMesssage: "We have problem when we Delete word, please try again",
     );
   }
 
-  void _tryCatch({
-    required VoidCallback callMethod,
+  Future<void> _tryCatch({
+    required Future<void> Function() callMethod,
     required String errMesssage,
-  }) {
+  }) async {
     emit(WriteDataLoading());
     try {
-      callMethod.call();
+      await callMethod();
       emit(WriteDataSuccess());
     } catch (e) {
       emit(WriteDataFailuer(errMesssage: errMesssage));
     }
   }
 
-  void _boxputData(List<WordModel> words) =>
-      box.put(AppString.wordsList, words);
+  Future<void> _boxputData(List<WordModel> words) async =>
+      await box.put(AppString.wordsList, words);
 
   List<WordModel> _getWordsFromDataBase() => List.from(
     box.get(AppString.wordsList, defaultValue: []),
