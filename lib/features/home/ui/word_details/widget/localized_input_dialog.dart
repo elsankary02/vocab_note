@@ -8,12 +8,12 @@ import '../../home/widget/build_category_text_widget.dart';
 import '../../home/widget/done_btn_widget.dart';
 import '../../home/widget/text_form_field_widget.dart';
 
-class CustomAlertDialog extends StatefulWidget {
+class LocalizedInputDialog extends StatefulWidget {
   final String title;
   final String lable;
   final VoidCallback? doneOnTap;
   final VoidCallback? languageOnTapIcon;
-  const CustomAlertDialog({
+  const LocalizedInputDialog({
     super.key,
     required this.title,
     required this.lable,
@@ -22,10 +22,10 @@ class CustomAlertDialog extends StatefulWidget {
   });
 
   @override
-  State<CustomAlertDialog> createState() => _CustomAlertDialogState();
+  State<LocalizedInputDialog> createState() => _LocalizedInputDialogState();
 }
 
-class _CustomAlertDialogState extends State<CustomAlertDialog> {
+class _LocalizedInputDialogState extends State<LocalizedInputDialog> {
   final _formKey = GlobalKey<FormState>();
   final textController = TextEditingController();
   @override

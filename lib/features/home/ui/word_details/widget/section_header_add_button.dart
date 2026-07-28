@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 
-class ActionButtonWidget extends StatelessWidget {
+class SectionHeaderAddButton extends StatelessWidget {
   final TextStyle? style;
   final String title;
   final VoidCallback? onTap;
 
-  const ActionButtonWidget({
+  const SectionHeaderAddButton({
     super.key,
     required this.onTap,
     this.style,

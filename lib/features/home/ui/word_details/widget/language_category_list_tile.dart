@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 
-class ListTileWidget extends StatelessWidget {
+class LanguageCategoryListTile extends StatelessWidget {
   final bool? isBookIcon;
   final String? languageCode;
   final Widget? trailing;
   final VoidCallback? onPressed;
-  const ListTileWidget({
+  const LanguageCategoryListTile({
     super.key,
     this.isBookIcon = true,
     this.trailing,

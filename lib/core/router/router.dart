@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/ui/home/view/home_page.dart';
-import '../../features/home/ui/home_details/view/home_details_page.dart';
+import '../../features/home/ui/word_details/view/word_details_page.dart';
 import '../../features/splash/splash_page.dart';
 import 'routes.dart';
 
@@ -26,7 +26,7 @@ final GoRouter router = GoRouter(
       path: Routes.homeDetailsPage,
       name: Routes.homeDetailsPage,
       builder: (BuildContext context, GoRouterState state) {
-        return HomeDetailsPage();
+        return WordDetailsPage();
       },
     ),
   ],

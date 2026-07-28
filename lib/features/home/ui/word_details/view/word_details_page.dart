@@ -3,18 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
-import '../widget/action_button_widget.dart';
-import '../widget/custom_alert_dialog_widget.dart';
-import '../widget/list_tile_widget.dart';
+import '../widget/language_category_list_tile.dart';
+import '../widget/localized_input_dialog.dart';
+import '../widget/section_header_add_button.dart';
 
-class HomeDetailsPage extends StatefulWidget {
-  const HomeDetailsPage({super.key});
+class WordDetailsPage extends StatefulWidget {
+  const WordDetailsPage({super.key});
 
   @override
-  State<HomeDetailsPage> createState() => _HomeDetailsPageState();
+  State<WordDetailsPage> createState() => _WordDetailsPageState();
 }
 
-class _HomeDetailsPageState extends State<HomeDetailsPage> {
+class _WordDetailsPageState extends State<WordDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final style = context.textTheme.headlineSmall?.copyWith(
@@ -31,16 +31,16 @@ class _HomeDetailsPageState extends State<HomeDetailsPage> {
           Text("word".tr(), style: style),
           SizedBox(height: context.h * .015),
 
-          ListTileWidget(),
+          LanguageCategoryListTile(),
           SizedBox(height: context.h * .05),
 
-          ActionButtonWidget(
+          SectionHeaderAddButton(
             title: "similarWords".tr(),
             style: style,
 
             onTap: () => showDialog(
               context: context,
-              builder: (context) => CustomAlertDialog(
+              builder: (context) => LocalizedInputDialog(
                 title: "add_similar".tr(),
                 lable: "new_similar_word".tr(),
                 doneOnTap: () {},
@@ -50,13 +50,13 @@ class _HomeDetailsPageState extends State<HomeDetailsPage> {
           SizedBox(height: context.h * .015),
           SizedBox(height: context.h * .05),
 
-          ActionButtonWidget(
+          SectionHeaderAddButton(
             title: "examples".tr(),
             style: style,
 
             onTap: () => showDialog(
               context: context,
-              builder: (context) => CustomAlertDialog(
+              builder: (context) => LocalizedInputDialog(
                 title: "add_example".tr(),
                 lable: "new_example".tr(),
                 doneOnTap: () {},
