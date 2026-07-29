@@ -55,7 +55,7 @@ class _AddWordDialogState extends State<AddWordDialog> {
 
         return AlertDialog(
           contentPadding: EdgeInsets.symmetric(horizontal: h20, vertical: h20),
-          insetPadding: EdgeInsets.symmetric(horizontal: h20),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
           elevation: 8,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
@@ -76,8 +76,6 @@ class _AddWordDialogState extends State<AddWordDialog> {
                   children: [
                     SizedBox(height: h20),
                     HeaderDialogWidget(title: "addNewWord".tr()),
-
-                    SizedBox(height: h20),
 
                     SizedBox(height: h20),
                     TextFormFieldWidget(

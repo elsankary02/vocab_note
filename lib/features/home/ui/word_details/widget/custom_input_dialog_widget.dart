@@ -45,10 +45,17 @@ class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
     return AlertDialog(
       contentPadding: EdgeInsets.symmetric(horizontal: h20, vertical: h20),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-
-      title: HeaderDialogWidget(
-        title: widget.title,
+      elevation: 8,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(
+          color: context.onSurface.withValues(alpha: 0.15),
+          width: 1.5,
+        ),
       ),
+      backgroundColor: context.theme.scaffoldBackgroundColor,
+
+      title: HeaderDialogWidget(title: widget.title),
       content: Form(
         key: _formKey,
         child: SizedBox(
@@ -67,11 +74,7 @@ class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
           ),
         ),
       ),
-      actions: [
-        DialogActionsRowWidget(
-          onSubmit: _submitForm,
-        ),
-      ],
+      actions: [DialogActionsRowWidget(onSubmit: _submitForm)],
     );
   }
 }

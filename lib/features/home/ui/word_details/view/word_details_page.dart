@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:note_app/features/home/ui/word_details/widget/delete_dialog_widget.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 import '../../../data/model/word_model.dart';
@@ -135,18 +136,10 @@ class WordDetailsPage extends StatelessWidget {
       ),
       actions: [
         IconButton(
-          onPressed: () async {
-            final writeCubit = context.read<WriteDataCubit>();
-            final readCubit = context.read<ReadDataCubit>();
-
-            await writeCubit.deleteWord(word.indexAtDatabase);
-
-            readCubit.getWords();
-
-            if (context.mounted) {
-              context.pop();
-            }
-          },
+          onPressed: () => showDialog(
+            context: context,
+            builder: (context) => DeleteDialogWidget(word: word),
+          ),
           icon: Icon(
             Icons.delete_outline_rounded,
             color: context.theme.colorScheme.error,

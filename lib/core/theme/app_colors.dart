@@ -9,6 +9,7 @@ abstract class AppColors {
   static const Color white = Color(0xFFFFFFFF);
   static const Color grey = Color(0xFF9E9E9E);
   static const Color red = Color(0xFFFF0000);
+  static const Color btnRed = Color(0xFFE53935);
 
   static const Color darkThemeTitle = Color(0xFFF5F5F5);
   static const Color lightThemeTitle = Color(0xFF1E1E1E);

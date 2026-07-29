@@ -35,5 +35,8 @@
   "noWordsFound": "No Words Added Yet",
   "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary.",
   "field_required": "This field is required",
-  "min_length_error": "Text must be at least 2 characters long"
+  "min_length_error": "Text must be at least 2 characters long",
+  "delete": "Delete",
+  "delete_word_title": "Delete Word",
+  "delete_word_confirmation": "Are you sure you want to delete \"{word}\"? This action cannot be undone."
 }

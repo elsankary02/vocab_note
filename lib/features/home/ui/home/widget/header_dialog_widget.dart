@@ -5,8 +5,8 @@ import '../../../../../core/utils/extensions/extension.dart';
 
 class HeaderDialogWidget extends StatelessWidget {
   final String title;
-
-  const HeaderDialogWidget({super.key, required this.title});
+  final Color? color;
+  const HeaderDialogWidget({super.key, required this.title, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class HeaderDialogWidget extends StatelessWidget {
           width: 4,
           height: 24,
           decoration: BoxDecoration(
-            color: context.secondary,
+            color: color ?? context.secondary,
             borderRadius: BorderRadius.circular(2),
           ),
         ),

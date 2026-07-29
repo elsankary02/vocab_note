@@ -1,18 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:note_app/core/theme/app_colors.dart';
 
 import '../../../../../core/components/default_primary_btn.dart';
 import '../../../../../core/utils/extensions/extension.dart';
 
 class DialogActionsRowWidget extends StatelessWidget {
   final VoidCallback? onSubmit;
+  final String? titleDone, titleCancel;
+  final Color? disabledBackgroundColor, backgroundColor;
   final bool isLoading;
 
   const DialogActionsRowWidget({
     super.key,
     required this.onSubmit,
     this.isLoading = false,
+    this.titleDone,
+    this.titleCancel,
+    this.disabledBackgroundColor = AppColors.primary,
+    this.backgroundColor = AppColors.primary,
   });
 
   @override
@@ -23,7 +30,7 @@ class DialogActionsRowWidget extends StatelessWidget {
           flex: 1,
           child: DefaultPrimaryBtn(
             height: 48,
-            title: "cancel".tr(),
+            title: titleCancel ?? "cancel".tr(),
             style: context.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -48,7 +55,9 @@ class DialogActionsRowWidget extends StatelessWidget {
             height: 48,
             borderRadius: BorderRadius.circular(14),
             isLoading: isLoading,
-            title: "done".tr(),
+            backgroundColor: backgroundColor,
+            disabledBackgroundColor: disabledBackgroundColor,
+            title: titleDone ?? "done".tr(),
             style: context.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               color: Colors.white,
