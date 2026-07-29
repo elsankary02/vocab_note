@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/core/theme/app_colors.dart';
-import 'package:note_app/features/home/ui/home/widget/add_word_dialog.dart';
 
+import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/utils/extensions/extension.dart';
-import '../widget/grid_view_widget.dart';
+import '../widget/add_word_dialog.dart';
+import '../widget/list_view_builder_widget.dart';
 import '../widget/words_header_with_filter.dart';
 
 class HomePage extends StatelessWidget {

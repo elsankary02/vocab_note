@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/features/home/data/model/word_model.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
+import '../../../data/model/word_model.dart';
 
 class LanguageListTile extends StatelessWidget {
   final WordModel wordModel;
@@ -19,10 +19,7 @@ class LanguageListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: EdgeInsetsDirectional.symmetric(
-        horizontal: 10,
-        vertical: 4,
-      ),
+      contentPadding: EdgeInsets.zero,
       leading: Container(
         alignment: .center,
         height: context.h * 0.050,
@@ -42,12 +39,12 @@ class LanguageListTile extends StatelessWidget {
       ),
       trailing:
           trailing ??
-          (onPressed == null
-              ? null
-              : IconButton(
+          (onPressed != null
+              ? IconButton(
                   icon: Icon(Icons.delete, color: context.onSurface),
                   onPressed: onPressed,
-                )),
+                )
+              : null),
       shape: ContinuousRectangleBorder(borderRadius: BorderRadius.circular(16)),
     );
   }

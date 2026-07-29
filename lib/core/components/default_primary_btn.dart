@@ -23,9 +23,9 @@ class DefaultPrimaryBtn extends StatelessWidget {
     this.isLoading = false,
     this.width,
     this.height = 56,
-    this.backgroundColor = AppColors.secondary,
+    this.backgroundColor = AppColors.primary,
     this.borderRadius,
-    this.disabledBackgroundColor = AppColors.secondary,
+    this.disabledBackgroundColor = AppColors.primary,
     this.padding,
     this.side = BorderSide.none,
   });

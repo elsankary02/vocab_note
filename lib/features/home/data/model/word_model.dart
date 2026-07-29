@@ -1,98 +1,55 @@
 class WordModel {
   final int indexAtDatabase;
   final String text;
-  final int colorCode;
   final bool isArabic;
-  final List<String> arSimilarWords;
-  final List<String> enSimilarWords;
-  final List<String> arExamples;
-  final List<String> enExamples;
+  final List<String> similarWords;
+  final List<String> examples;
 
   const WordModel({
     required this.indexAtDatabase,
     required this.text,
-    required this.colorCode,
     required this.isArabic,
-    this.arSimilarWords = const [],
-    this.enSimilarWords = const [],
-    this.arExamples = const [],
-    this.enExamples = const [],
+    this.similarWords = const [],
+    this.examples = const [],
   });
+
   WordModel copyWith({
     int? indexAtDatabase,
     String? text,
     int? colorCode,
     bool? isArabic,
-    List<String>? arSimilarWords,
-    List<String>? enSimilarWords,
-    List<String>? arExamples,
-    List<String>? enExamples,
-  }) {
-    return WordModel(
-      indexAtDatabase: indexAtDatabase ?? this.indexAtDatabase,
-      text: text ?? this.text,
-      colorCode: colorCode ?? this.colorCode,
-      isArabic: isArabic ?? this.isArabic,
-      arSimilarWords: arSimilarWords ?? this.arSimilarWords,
-      enSimilarWords: enSimilarWords ?? this.enSimilarWords,
-      arExamples: arExamples ?? this.arExamples,
-      enExamples: enExamples ?? this.enExamples,
-    );
-  }
+    List<String>? similarWords,
+    List<String>? examples,
+  }) => WordModel(
+    indexAtDatabase: indexAtDatabase ?? this.indexAtDatabase,
+    text: text ?? this.text,
+    isArabic: isArabic ?? this.isArabic,
+    similarWords: similarWords ?? this.similarWords,
+    examples: examples ?? this.examples,
+  );
 
-  //! index At Database
-  WordModel decrementIndexAtDatabase() {
-    return copyWith(indexAtDatabase: indexAtDatabase - 1);
-  }
+  //! Index At Database
+  WordModel decrementIndexAtDatabase() =>
+      copyWith(indexAtDatabase: indexAtDatabase - 1);
 
-  //! Similar
-  WordModel addSimilarWord(String similarWord, bool isArabicSimilarWord) {
-    final newSimilarWord = _copyNewSimilarWord(isArabicSimilarWord)
-      ..add(similarWord);
+  //! Similar Words
+  WordModel addSimilarWord(String similarWord) =>
+      copyWith(similarWords: _copyAndAdd(similarWords, similarWord));
 
-    return copyWith(
-      arSimilarWords: isArabicSimilarWord ? newSimilarWord : arSimilarWords,
-      enSimilarWords: !isArabicSimilarWord ? newSimilarWord : enSimilarWords,
-    );
-  }
+  WordModel removeSimilarWord(int index) =>
+      copyWith(similarWords: _copyAndRemove(similarWords, index));
 
-  WordModel removeSimilarWord(
-    int indexAtSimilarWord,
-    bool isArabicSimilarWord,
-  ) {
-    final newSimilarWord = _copyNewSimilarWord(isArabicSimilarWord)
-      ..removeAt(indexAtSimilarWord);
+  //! Examples
+  WordModel addExample(String example) =>
+      copyWith(examples: _copyAndAdd(examples, example));
 
-    return copyWith(
-      arSimilarWords: isArabicSimilarWord ? newSimilarWord : arSimilarWords,
-      enSimilarWords: !isArabicSimilarWord ? newSimilarWord : enSimilarWords,
-    );
-  }
+  WordModel removeExample(int index) =>
+      copyWith(examples: _copyAndRemove(examples, index));
 
-  //! Example
-  WordModel addExample(String example, bool isArExample) {
-    final newExample = _copyNewExample(isArExample)..add(example);
+  //! List Helpers
+  List<String> _copyAndAdd(List<String> list, String value) =>
+      List<String>.from(list)..add(value);
 
-    return copyWith(
-      arExamples: isArExample ? newExample : arExamples,
-      enExamples: !isArExample ? newExample : enExamples,
-    );
-  }
-
-  WordModel removeExample(int indexAtExample, bool isArExample) {
-    final newExample = _copyNewExample(isArExample)..removeAt(indexAtExample);
-
-    return copyWith(
-      arExamples: isArExample ? newExample : arExamples,
-      enExamples: !isArExample ? newExample : enExamples,
-    );
-  }
-
-  //! Copy New Similar word
-  List<String> _copyNewSimilarWord(bool isArabicSimilarWord) =>
-      List<String>.from(isArabicSimilarWord ? arSimilarWords : enSimilarWords);
-
-  //! Copy New Example
-  List<String> _copyNewExample(bool isArExamples) =>
-      List<String>.from(isArExamples ? arExamples : enExamples);
+  List<String> _copyAndRemove(List<String> list, int index) =>
+      List<String>.from(list)..removeAt(index);
 }

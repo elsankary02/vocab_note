@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_app/features/home/data/model/word_model.dart';
+import '../../../data/model/word_model.dart';
+import '../../../logic/read_cubit/read_data_cubit.dart';
+import '../../../logic/write_cubit/write_data_cubit.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 import '../widget/custom_input_dialog_widget.dart';
@@ -20,7 +23,7 @@ class WordDetailsPage extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: _buildAppBarFunc(context: context),
+      appBar: _buildAppBarFunc(context: context, word: wordModel),
       body: ListView(
         padding: EdgeInsets.symmetric(
           horizontal: context.h * 0.02,
@@ -28,7 +31,7 @@ class WordDetailsPage extends StatelessWidget {
         ),
         children: [
           // 1. Word Main Section
-          buildCardWrapper(
+          BuildCardWrapper(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -48,7 +51,7 @@ class WordDetailsPage extends StatelessWidget {
           SizedBox(height: context.h * 0.02),
 
           //! 2. Similar Words Section
-          buildCardWrapper(
+          BuildCardWrapper(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -58,12 +61,17 @@ class WordDetailsPage extends StatelessWidget {
                   onTap: () => showDialog(
                     context: context,
                     builder: (context) {
+                      final writeCubit = context.read<WriteDataCubit>();
+                      final readCubit = context.read<ReadDataCubit>();
                       return CustomInputDialogWidget(
                         title: "add_similar".tr(),
                         labelText: "new_similar_word".tr(),
-                        colorCode: wordModel.colorCode,
 
-                        onSubmit: () {},
+                        onSubmit: (value) {
+                          writeCubit.updateText(text: value.trim());
+                          writeCubit.addSimilarWord(wordModel.indexAtDatabase);
+                          readCubit.getWords();
+                        },
                       );
                     },
                   ),
@@ -75,7 +83,7 @@ class WordDetailsPage extends StatelessWidget {
           SizedBox(height: context.h * 0.02),
 
           //! 3. Examples Section
-          buildCardWrapper(
+          BuildCardWrapper(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -84,12 +92,19 @@ class WordDetailsPage extends StatelessWidget {
                   style: titleStyle,
                   onTap: () => showDialog(
                     context: context,
-                    builder: (context) => CustomInputDialogWidget(
-                      title: "add_example".tr(),
-                      labelText: "new_example".tr(),
-                      onSubmit: () {},
-                      colorCode: wordModel.colorCode,
-                    ),
+                    builder: (context) {
+                      final writeCubit = context.read<WriteDataCubit>();
+                      final readCubit = context.read<ReadDataCubit>();
+                      return CustomInputDialogWidget(
+                        title: "add_example".tr(),
+                        labelText: "new_example".tr(),
+                        onSubmit: (value) {
+                          writeCubit.updateText(text: value.trim());
+                          writeCubit.addExample(wordModel.indexAtDatabase);
+                          readCubit.getWords();
+                        },
+                      );
+                    },
                   ),
                 ),
               ],
@@ -100,7 +115,10 @@ class WordDetailsPage extends StatelessWidget {
     );
   }
 
-  AppBar _buildAppBarFunc({required BuildContext context}) {
+  AppBar _buildAppBarFunc({
+    required BuildContext context,
+    required WordModel word,
+  }) {
     return AppBar(
       centerTitle: true,
       elevation: 0,
@@ -117,7 +135,18 @@ class WordDetailsPage extends StatelessWidget {
       ),
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: () async {
+            final writeCubit = context.read<WriteDataCubit>();
+            final readCubit = context.read<ReadDataCubit>();
+
+            await writeCubit.deleteWord(word.indexAtDatabase);
+
+            readCubit.getWords();
+
+            if (context.mounted) {
+              context.pop();
+            }
+          },
           icon: Icon(
             Icons.delete_outline_rounded,
             color: context.theme.colorScheme.error,
@@ -128,9 +157,9 @@ class WordDetailsPage extends StatelessWidget {
   }
 }
 
-class buildCardWrapper extends StatelessWidget {
+class BuildCardWrapper extends StatelessWidget {
   final Widget child;
-  const buildCardWrapper({super.key, required this.child});
+  const BuildCardWrapper({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {

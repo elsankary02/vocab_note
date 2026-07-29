@@ -1,28 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:note_app/core/theme/app_colors.dart';
 
 import '../utils/extensions/extension.dart';
 
 class CustomWordsBtn extends StatelessWidget {
   final VoidCallback? onTap;
   final String title;
-  final int colorCode;
-
-  const CustomWordsBtn({
-    super.key,
-    this.onTap,
-    required this.title,
-    required this.colorCode,
-  });
+  const CustomWordsBtn({super.key, this.onTap, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
-          color: Color(colorCode),
-          borderRadius: BorderRadius.circular(15),
-        ),
+        decoration: BoxDecoration(color: AppColors.black),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20.0),
         child: Center(
           child: Text(
             title,

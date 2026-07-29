@@ -12,7 +12,6 @@ class WriteDataCubit extends Cubit<WriteDataState> {
   Box get box => Hive.box(AppString.wordsBox);
   String text = "";
   bool isArabic = true;
-  int colorCode = 0xFF4FB49C;
 
   void updateText({required String text}) {
     this.text = text;
@@ -24,19 +23,11 @@ class WriteDataCubit extends Cubit<WriteDataState> {
     emit(WriteDataSuccess());
   }
 
-  void updateColorCode({required int colorCode}) {
-    this.colorCode = colorCode;
-    emit(WriteDataSuccess());
-  }
-
   Future<void> addSimilarWord(int indexAtDatabase) async {
     await _tryCatch(
       callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
-        words[indexAtDatabase] = words[indexAtDatabase].addSimilarWord(
-          text,
-          isArabic,
-        );
+        words[indexAtDatabase] = words[indexAtDatabase].addSimilarWord(text);
         await _boxputData(words);
       },
       errMesssage: "We have problem when we Add Similar Word, please try again",
@@ -53,7 +44,6 @@ class WriteDataCubit extends Cubit<WriteDataState> {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].removeSimilarWord(
           indexAtSimilarWord,
-          isArabicSimilarWord,
         );
         await _boxputData(words);
       },
@@ -66,10 +56,7 @@ class WriteDataCubit extends Cubit<WriteDataState> {
     await _tryCatch(
       callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
-        words[indexAtDatabase] = words[indexAtDatabase].addExample(
-          text,
-          isArabic,
-        );
+        words[indexAtDatabase] = words[indexAtDatabase].addExample(text);
         await _boxputData(words);
       },
       errMesssage: "We have problem when we Add Example, please try again",
@@ -86,7 +73,6 @@ class WriteDataCubit extends Cubit<WriteDataState> {
         List<WordModel> words = _getWordsFromDataBase();
         words[indexAtDatabase] = words[indexAtDatabase].removeExample(
           indexAtExample,
-          isArExample,
         );
         await _boxputData(words);
       },
@@ -102,7 +88,6 @@ class WriteDataCubit extends Cubit<WriteDataState> {
           WordModel(
             indexAtDatabase: words.length,
             text: text,
-            colorCode: colorCode,
             isArabic: isArabic,
           ),
         );

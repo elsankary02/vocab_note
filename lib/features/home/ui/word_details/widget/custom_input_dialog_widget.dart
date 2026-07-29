@@ -1,22 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:note_app/features/home/ui/home/widget/dialog_actions_row_widget.dart';
-import 'package:note_app/features/home/ui/home/widget/header_dialog_widget.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
+import '../../home/widget/dialog_actions_row_widget.dart';
+import '../../home/widget/header_dialog_widget.dart';
 import '../../home/widget/text_form_field_widget.dart';
 
 class CustomInputDialogWidget extends StatefulWidget {
   final String title;
   final String labelText;
-  final int colorCode;
-  final VoidCallback? onSubmit;
+  final ValueChanged<String>? onSubmit;
   const CustomInputDialogWidget({
     super.key,
     required this.title,
     required this.labelText,
     this.onSubmit,
-    required this.colorCode,
   });
 
   @override
@@ -33,6 +32,12 @@ class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
     super.dispose();
   }
 
+  void _submitForm() {
+    if (!_formKey.currentState!.validate()) return;
+    widget.onSubmit?.call(textController.text.trim());
+    context.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final h20 = context.h * 0.02;
@@ -43,7 +48,6 @@ class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
 
       title: HeaderDialogWidget(
         title: widget.title,
-        colorCode: widget.colorCode,
       ),
       content: Form(
         key: _formKey,
@@ -65,8 +69,7 @@ class _CustomInputDialogWidgetState extends State<CustomInputDialogWidget> {
       ),
       actions: [
         DialogActionsRowWidget(
-          colorCode: Color(widget.colorCode),
-          onSubmit: widget.onSubmit,
+          onSubmit: _submitForm,
         ),
       ],
     );

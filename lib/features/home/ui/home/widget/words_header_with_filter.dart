@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:note_app/features/home/ui/home/widget/filter_dialog_widget.dart';
+import 'filter_dialog_widget.dart';
 
 import '../../../../../core/utils/constants/app_string.dart';
 import '../../../../../core/utils/constants/app_svg.dart';

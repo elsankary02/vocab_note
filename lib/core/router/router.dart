@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_app/features/home/data/model/word_model.dart';
 
+import '../../features/home/data/model/word_model.dart';
 import '../../features/home/ui/home/view/home_page.dart';
 import '../../features/home/ui/word_details/view/word_details_page.dart';
 import '../../features/splash/splash_page.dart';

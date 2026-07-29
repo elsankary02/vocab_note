@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:note_app/core/utils/constants/app_lotties.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
+import '../utils/constants/app_lotties.dart';
+import '../utils/extensions/extension.dart';
 
 class DefaultEmptyMessage extends StatelessWidget {
   const DefaultEmptyMessage({super.key});

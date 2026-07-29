@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/core/utils/constants/app_string.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
+
+import '../../../../../core/utils/constants/app_string.dart';
+import '../../../../../core/utils/extensions/extension.dart';
 
 class HeaderDialogWidget extends StatelessWidget {
   final String title;
-  final int colorCode;
 
-  const HeaderDialogWidget({
-    super.key,
-    required this.title,
-    required this.colorCode,
-  });
+  const HeaderDialogWidget({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +16,7 @@ class HeaderDialogWidget extends StatelessWidget {
           width: 4,
           height: 24,
           decoration: BoxDecoration(
-            color: Color(colorCode),
+            color: context.secondary,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
