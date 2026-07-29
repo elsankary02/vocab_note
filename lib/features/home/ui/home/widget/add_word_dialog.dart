@@ -59,10 +59,10 @@ class _AddWordDialogState extends State<AddWordDialog> {
           elevation: 8,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
-            // side: BorderSide(
-            //   color: Color().withValues(alpha: 0.8),
-            //   width: 1.5,
-            // ),
+            side: BorderSide(
+              color: context.onSurface.withValues(alpha: 0.15),
+              width: 1.5,
+            ),
           ),
           backgroundColor: context.theme.scaffoldBackgroundColor,
           actions: [

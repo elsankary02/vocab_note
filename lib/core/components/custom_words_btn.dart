@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/core/theme/app_colors.dart';
 
 import '../utils/extensions/extension.dart';
 
@@ -13,20 +12,25 @@ class CustomWordsBtn extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(color: AppColors.black),
+        decoration: BoxDecoration(
+          color: context.surface,
+          borderRadius: BorderRadius.circular(9),
+          border: Border.all(
+            color: context.onSurface.withValues(alpha: 0.15),
+            width: 1,
+          ),
+        ),
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20.0),
-        child: Center(
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-            style: context.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: context.onSurface,
-            ),
-            maxLines: 4,
-            overflow: TextOverflow.ellipsis,
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
+          style: context.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: context.onSurface,
           ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
     );

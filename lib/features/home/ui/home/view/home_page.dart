@@ -19,17 +19,14 @@ class HomePage extends StatelessWidget {
           child: Column(
             children: [
               WordsHeaderWithFilter(),
-              Expanded(child: GridViewWidget()),
+              Expanded(child: ListViewWidget()),
             ],
           ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => showDialog(
-          barrierDismissible: false,
-          context: context,
-          builder: (context) => AddWordDialog(),
-        ),
+        onPressed: () =>
+            showDialog(context: context, builder: (context) => AddWordDialog()),
         shape: const CircleBorder(),
         backgroundColor: AppColors.primary,
         child: const Icon(Icons.add, color: AppColors.white, size: 24),

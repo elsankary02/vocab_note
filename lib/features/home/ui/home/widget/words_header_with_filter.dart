@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'filter_dialog_widget.dart';
 
 import '../../../../../core/utils/constants/app_string.dart';
 import '../../../../../core/utils/constants/app_svg.dart';
 import '../../../../../core/utils/extensions/extension.dart';
+import 'filter_dialog_widget.dart';
 
 class WordsHeaderWithFilter extends StatelessWidget {
   const WordsHeaderWithFilter({super.key});
@@ -17,9 +17,9 @@ class WordsHeaderWithFilter extends StatelessWidget {
         mainAxisAlignment: .spaceBetween,
         children: [
           Text(
-            "All Words",
+            "VocabNote",
             style: context.textTheme.titleLarge?.copyWith(
-              fontFamily: AppString.sofiaPro,
+              fontFamily: AppString.pacifico,
               fontWeight: FontWeight.bold,
               color: context.onSurface,
             ),
@@ -29,7 +29,7 @@ class WordsHeaderWithFilter extends StatelessWidget {
               color: context.onSurface.withValues(alpha: 0.06),
               border: Border.all(
                 color: context.onSurface.withValues(alpha: 0.15),
-                width: 1.2,
+                width: 1,
               ),
               shape: BoxShape.circle,
             ),

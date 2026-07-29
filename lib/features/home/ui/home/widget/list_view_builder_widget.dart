@@ -7,11 +7,10 @@ import '../../../../../core/components/default_empty_message.dart';
 import '../../../../../core/functions/show_snakbar_message.dart';
 import '../../../../../core/router/routes.dart';
 import '../../../../../core/theme/app_colors.dart';
-import '../../../../../core/utils/extensions/extension.dart';
 import '../../../logic/read_cubit/read_data_cubit.dart';
 
-class GridViewWidget extends StatelessWidget {
-  const GridViewWidget({super.key});
+class ListViewWidget extends StatelessWidget {
+  const ListViewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +27,6 @@ class GridViewWidget extends StatelessWidget {
             return DefaultEmptyMessage();
           }
           return ListView.separated(
-            padding: EdgeInsetsDirectional.only(bottom: context.h * 0.02),
             separatorBuilder: (context, index) => SizedBox(height: 10),
             itemCount: state.words.length,
             itemBuilder: (context, index) {

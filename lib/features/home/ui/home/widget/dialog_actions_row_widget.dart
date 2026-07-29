@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_app/core/theme/app_colors.dart';
 
 import '../../../../../core/components/default_primary_btn.dart';
 import '../../../../../core/utils/extensions/extension.dart';
@@ -28,7 +27,10 @@ class DialogActionsRowWidget extends StatelessWidget {
             style: context.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),
-            side: BorderSide(color: AppColors.primary, width: 2),
+            side: BorderSide(
+              color: context.onSurface.withValues(alpha: 0.15),
+              width: 1,
+            ),
             backgroundColor: context.surface,
 
             borderRadius: BorderRadius.circular(14),

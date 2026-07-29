@@ -2,11 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../../core/utils/extensions/extension.dart';
 import '../../../data/model/word_model.dart';
 import '../../../logic/read_cubit/read_data_cubit.dart';
 import '../../../logic/write_cubit/write_data_cubit.dart';
-
-import '../../../../../core/utils/extensions/extension.dart';
 import '../widget/custom_input_dialog_widget.dart';
 import '../widget/language_list_tile.dart';
 import '../widget/section_header_add_button.dart';
@@ -19,7 +19,7 @@ class WordDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final titleStyle = context.textTheme.titleMedium?.copyWith(
       fontWeight: FontWeight.bold,
-      color: context.theme.colorScheme.primary,
+      color: context.onSurface,
     );
 
     return Scaffold(
@@ -30,19 +30,19 @@ class WordDetailsPage extends StatelessWidget {
           vertical: context.h * 0.02,
         ),
         children: [
-          // 1. Word Main Section
+          //! 1. Word Main Section
           BuildCardWrapper(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   "word".tr(),
-                  style: context.textTheme.labelMedium?.copyWith(
+                  style: context.textTheme.labelLarge?.copyWith(
                     color: context.onSurface.withValues(alpha: 0.6),
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-                SizedBox(height: context.h * 0.01),
+                SizedBox(height: context.h * 0.005),
                 LanguageListTile(wordModel: wordModel),
               ],
             ),
@@ -125,7 +125,7 @@ class WordDetailsPage extends StatelessWidget {
       backgroundColor: Colors.transparent,
       title: Text(
         "wordDetails".tr(),
-        style: context.textTheme.titleMedium?.copyWith(
+        style: context.textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.bold,
         ),
       ),

@@ -32,8 +32,8 @@ class LanguageListTile extends StatelessWidget {
       ),
       title: Text(
         wordModel.text,
-        style: context.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
+        style: context.textTheme.headlineSmall?.copyWith(
+          fontWeight: FontWeight.bold,
           color: context.onSurface,
         ),
       ),
