@@ -2,7 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:note_app/features/home/ui/word_details/widget/build_card_wrapper.dart';
 import 'package:note_app/features/home/ui/word_details/widget/delete_dialog_widget.dart';
+import 'package:note_app/features/home/ui/word_details/widget/example_list_builder.dart';
+import 'package:note_app/features/home/ui/word_details/widget/similar_list_builder.dart';
 
 import '../../../../../core/utils/extensions/extension.dart';
 import '../../../data/model/word_model.dart';
@@ -12,10 +15,15 @@ import '../widget/custom_input_dialog_widget.dart';
 import '../widget/language_list_tile.dart';
 import '../widget/section_header_add_button.dart';
 
-class WordDetailsPage extends StatelessWidget {
+class WordDetailsPage extends StatefulWidget {
   final WordModel wordModel;
   const WordDetailsPage({super.key, required this.wordModel});
 
+  @override
+  State<WordDetailsPage> createState() => _WordDetailsPageState();
+}
+
+class _WordDetailsPageState extends State<WordDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final titleStyle = context.textTheme.titleMedium?.copyWith(
@@ -24,146 +32,163 @@ class WordDetailsPage extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: _buildAppBarFunc(context: context, word: wordModel),
-      body: ListView(
+      appBar: AppBar(
+        centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        title: Text(
+          "wordDetails".tr(),
+          style: context.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        leading: IconButton(
+          onPressed: () => context.pop(),
+          icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
+        ),
+        actions: [IconBtnAction(wordModel: widget.wordModel)],
+      ),
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: context.h * 0.02,
           vertical: context.h * 0.02,
         ),
-        children: [
-          //! 1. Word Main Section
-          BuildCardWrapper(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "word".tr(),
-                  style: context.textTheme.labelLarge?.copyWith(
-                    color: context.onSurface.withValues(alpha: 0.6),
-                    fontWeight: FontWeight.w500,
+        child: Column(
+          children: [
+            //! 1. Word Main Section
+            BuildCardWrapper(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "word".tr(),
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: context.onSurface.withValues(alpha: 0.6),
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                SizedBox(height: context.h * 0.005),
-                LanguageListTile(wordModel: wordModel),
-              ],
+                  SizedBox(height: context.h * 0.005),
+                  LanguageListTile(wordModel: widget.wordModel),
+                ],
+              ),
             ),
-          ),
 
-          SizedBox(height: context.h * 0.02),
+            SizedBox(height: context.h * 0.02),
 
-          //! 2. Similar Words Section
-          BuildCardWrapper(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHeaderAddButton(
-                  title: "similarWords".tr(),
-                  style: titleStyle,
-                  onTap: () => showDialog(
-                    context: context,
-                    builder: (context) {
-                      final writeCubit = context.read<WriteDataCubit>();
-                      final readCubit = context.read<ReadDataCubit>();
-                      return CustomInputDialogWidget(
-                        title: "add_similar".tr(),
-                        labelText: "new_similar_word".tr(),
+            //! 2. Similar Words Section
+            BuildCardWrapper(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SectionHeaderAddButton(
+                    title: "similarWords".tr(),
+                    style: titleStyle,
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) {
+                        final writeCubit = context.read<WriteDataCubit>();
+                        final readCubit = context.read<ReadDataCubit>();
+                        return CustomInputDialogWidget(
+                          title: "add_similar".tr(),
+                          labelText: "new_similar_word".tr(),
 
-                        onSubmit: (value) {
-                          writeCubit.updateText(text: value.trim());
-                          writeCubit.addSimilarWord(wordModel.indexAtDatabase);
-                          readCubit.getWords();
-                        },
-                      );
-                    },
+                          onSubmit: (value) {
+                            writeCubit.updateText(text: value.trim());
+                            writeCubit.addSimilarWord(
+                              widget.wordModel.indexAtDatabase,
+                            );
+                            readCubit.getWords();
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+            SizedBox(height: context.h * 0.02),
+            SimilarListBuilder(wordModel: widget.wordModel),
+            SizedBox(height: context.h * 0.02),
 
-          SizedBox(height: context.h * 0.02),
-
-          //! 3. Examples Section
-          BuildCardWrapper(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHeaderAddButton(
-                  title: "examples".tr(),
-                  style: titleStyle,
-                  onTap: () => showDialog(
-                    context: context,
-                    builder: (context) {
-                      final writeCubit = context.read<WriteDataCubit>();
-                      final readCubit = context.read<ReadDataCubit>();
-                      return CustomInputDialogWidget(
-                        title: "add_example".tr(),
-                        labelText: "new_example".tr(),
-                        onSubmit: (value) {
-                          writeCubit.updateText(text: value.trim());
-                          writeCubit.addExample(wordModel.indexAtDatabase);
-                          readCubit.getWords();
-                        },
-                      );
-                    },
+            //! 3. Examples Section
+            BuildCardWrapper(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SectionHeaderAddButton(
+                    title: "examples".tr(),
+                    style: titleStyle,
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) {
+                        final writeCubit = context.read<WriteDataCubit>();
+                        final readCubit = context.read<ReadDataCubit>();
+                        return CustomInputDialogWidget(
+                          title: "add_example".tr(),
+                          labelText: "new_example".tr(),
+                          onSubmit: (value) {
+                            writeCubit.updateText(text: value.trim());
+                            writeCubit.addExample(
+                              widget.wordModel.indexAtDatabase,
+                            );
+                            readCubit.getWords();
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  AppBar _buildAppBarFunc({
-    required BuildContext context,
-    required WordModel word,
-  }) {
-    return AppBar(
-      centerTitle: true,
-      elevation: 0,
-      backgroundColor: Colors.transparent,
-      title: Text(
-        "wordDetails".tr(),
-        style: context.textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.bold,
+            SizedBox(height: context.h * 0.02),
+            ExampleListBuilder(wordModel: widget.wordModel),
+          ],
         ),
       ),
-      leading: IconButton(
-        onPressed: () => context.pop(),
-        icon: const Icon(Icons.arrow_back_ios_new_outlined, size: 20),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () => showDialog(
-            context: context,
-            builder: (context) => DeleteDialogWidget(word: word),
-          ),
-          icon: Icon(
-            Icons.delete_outline_rounded,
-            color: context.theme.colorScheme.error,
-          ),
-        ),
-      ],
     );
   }
 }
 
-class BuildCardWrapper extends StatelessWidget {
-  final Widget child;
-  const BuildCardWrapper({super.key, required this.child});
+class IconBtnAction extends StatefulWidget {
+  final WordModel wordModel;
+
+  const IconBtnAction({super.key, required this.wordModel});
+
+  @override
+  State<IconBtnAction> createState() => _IconBtnActionState();
+}
+
+class _IconBtnActionState extends State<IconBtnAction> {
+  Future<void> _onSubmit() async {
+    final writeCubit = context.read<WriteDataCubit>();
+    final readCubit = context.read<ReadDataCubit>();
+
+    await writeCubit.deleteWord(widget.wordModel.indexAtDatabase);
+
+    readCubit.getWords();
+
+    context.pop();
+    context.pop();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.onSurface.withValues(alpha: 0.15)),
+    return IconButton(
+      onPressed: () => showDialog(
+        context: context,
+        builder: (context) => DeleteDialogWidget(
+          titleMsg: "delete_word_title".tr(),
+          contentMsg: "delete_word_confirmation".tr(
+            namedArgs: {'word': widget.wordModel.text},
+          ),
+          word: widget.wordModel,
+          onSubmit: _onSubmit,
+        ),
       ),
-      child: child,
+      icon: Icon(
+        Icons.delete_outline_rounded,
+        color: context.theme.colorScheme.error,
+      ),
     );
   }
 }

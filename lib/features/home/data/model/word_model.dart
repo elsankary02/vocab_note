@@ -1,14 +1,12 @@
 class WordModel {
   final int indexAtDatabase;
   final String text;
-  final bool isArabic;
   final List<String> similarWords;
   final List<String> examples;
 
   const WordModel({
     required this.indexAtDatabase,
     required this.text,
-    required this.isArabic,
     this.similarWords = const [],
     this.examples = const [],
   });
@@ -23,7 +21,6 @@ class WordModel {
   }) => WordModel(
     indexAtDatabase: indexAtDatabase ?? this.indexAtDatabase,
     text: text ?? this.text,
-    isArabic: isArabic ?? this.isArabic,
     similarWords: similarWords ?? this.similarWords,
     examples: examples ?? this.examples,
   );

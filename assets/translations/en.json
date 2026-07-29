@@ -22,21 +22,33 @@
   "selectLanguage": "Category Language:",
   "enterWord": "Enter a new word",
   "done": "Done",
+  "cancel": "Cancel",
+
   "wordRequired": "Please enter a word",
   "wordTooShort": "The word must contain at least 2 characters",
-  "word_details": "Word Details",
-  "similar_words": "Similar Words",
-  "new_similar_word": "New Similar Word",
-  "new_example": "New Example",
-  "add_example": "Add Example",
-  "add_similar": "Add Similar",
-  "emptyWordsMessage": "Add your first word.\nGrow your vocabulary.",
-  "cancel": "Cancel",
-  "noWordsFound": "No Words Added Yet",
-  "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary.",
   "field_required": "This field is required",
   "min_length_error": "Text must be at least 2 characters long",
+
+  "similar_words": "Similar Words",
+  "new_similar_word": "New Similar Word",
+  "add_similar": "Add Similar Word",
+
+  "new_example": "New Example",
+  "add_example": "Add Example",
+
+  "emptyWordsMessage": "Add your first word.\nGrow your vocabulary.",
+  "noWordsFound": "No Words Added Yet",
+  "addFirstWordHint": "Tap the '+' button below to start adding and organizing your vocabulary.",
+
   "delete": "Delete",
   "delete_word_title": "Delete Word",
-  "delete_word_confirmation": "Are you sure you want to delete \"{word}\"? This action cannot be undone."
+  "delete_word_confirmation": "Are you sure you want to delete \"{word}\"? This action cannot be undone.",
+
+  "delete_example_title": "Delete Example",
+  "delete_example_confirmation": "Are you sure you want to delete this example? This action cannot be undone.",
+
+  "delete_similar_word_title": "Delete Similar Word",
+  "delete_similar_word_confirmation": "Are you sure you want to delete this similar word? This action cannot be undone.",
+  "noExamplesYet": "No examples added yet.",
+  "noSimilarWordsYet": "No similar words added yet."
 }

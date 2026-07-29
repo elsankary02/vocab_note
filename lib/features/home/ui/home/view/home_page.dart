@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/utils/extensions/extension.dart';
 import '../widget/add_word_dialog.dart';
-import '../widget/list_view_builder_widget.dart';
+import '../widget/word_list_builder.dart';
 import '../widget/words_header_with_filter.dart';
 
 class HomePage extends StatelessWidget {
@@ -19,7 +19,7 @@ class HomePage extends StatelessWidget {
           child: Column(
             children: [
               WordsHeaderWithFilter(),
-              Expanded(child: ListViewWidget()),
+              Expanded(child: WordListBuilder()),
             ],
           ),
         ),

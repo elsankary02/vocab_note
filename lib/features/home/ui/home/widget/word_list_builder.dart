@@ -9,8 +9,8 @@ import '../../../../../core/router/routes.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../logic/read_cubit/read_data_cubit.dart';
 
-class ListViewWidget extends StatelessWidget {
-  const ListViewWidget({super.key});
+class WordListBuilder extends StatelessWidget {
+  const WordListBuilder({super.key});
 
   @override
   Widget build(BuildContext context) {

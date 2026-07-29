@@ -8,7 +8,8 @@ class WordTypeAdapter extends TypeAdapter<WordModel> {
     return WordModel(
       indexAtDatabase: reader.readInt(),
       text: reader.readString(),
-      isArabic: reader.readBool(),
+      examples: reader.readStringList(),
+      similarWords: reader.readStringList(),
     );
   }
 
@@ -19,6 +20,7 @@ class WordTypeAdapter extends TypeAdapter<WordModel> {
   void write(BinaryWriter writer, WordModel obj) {
     writer.writeInt(obj.indexAtDatabase);
     writer.writeString(obj.text);
-    writer.writeBool(obj.isArabic);
+    writer.writeStringList(obj.examples);
+    writer.writeStringList(obj.similarWords);
   }
 }

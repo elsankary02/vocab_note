@@ -28,7 +28,10 @@ class LanguageListTile extends StatelessWidget {
           color: context.surface,
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.drive_file_rename_outline_rounded),
+        child: Icon(
+          Icons.drive_file_rename_outline_rounded,
+          color: context.primary,
+        ),
       ),
       title: Text(
         wordModel.text,

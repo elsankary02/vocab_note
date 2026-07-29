@@ -11,15 +11,9 @@ class WriteDataCubit extends Cubit<WriteDataState> {
 
   Box get box => Hive.box(AppString.wordsBox);
   String text = "";
-  bool isArabic = true;
 
   void updateText({required String text}) {
     this.text = text;
-    emit(WriteDataSuccess());
-  }
-
-  void updateIsArabic({required bool isArabic}) {
-    this.isArabic = isArabic;
     emit(WriteDataSuccess());
   }
 
@@ -37,7 +31,6 @@ class WriteDataCubit extends Cubit<WriteDataState> {
   Future<void> deleteSimilarWord(
     int indexAtDatabase,
     int indexAtSimilarWord,
-    bool isArabicSimilarWord,
   ) async {
     await _tryCatch(
       callMethod: () async {
@@ -63,11 +56,7 @@ class WriteDataCubit extends Cubit<WriteDataState> {
     );
   }
 
-  Future<void> deleteExample(
-    int indexAtDatabase,
-    int indexAtExample,
-    bool isArExample,
-  ) async {
+  Future<void> deleteExample(int indexAtDatabase, int indexAtExample) async {
     await _tryCatch(
       callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
@@ -84,13 +73,7 @@ class WriteDataCubit extends Cubit<WriteDataState> {
     await _tryCatch(
       callMethod: () async {
         List<WordModel> words = _getWordsFromDataBase();
-        words.add(
-          WordModel(
-            indexAtDatabase: words.length,
-            text: text,
-            isArabic: isArabic,
-          ),
-        );
+        words.add(WordModel(indexAtDatabase: words.length, text: text));
         await _boxputData(words);
       },
       errMesssage: "We have problem when we Add word, please try again",
