@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:note_app/core/components/default_list_tile_details.dart';
-import 'package:note_app/features/home/data/model/word_model.dart';
-import 'package:note_app/features/home/logic/read_cubit/read_data_cubit.dart';
-import 'package:note_app/features/home/logic/write_cubit/write_data_cubit.dart';
+import '../../../../../core/components/default_list_tile_details.dart';
+import '../../../data/model/word_model.dart';
+import '../../../logic/read_cubit/read_data_cubit.dart';
+import '../../../logic/write_cubit/write_data_cubit.dart';
 
 class SimilarListBuilder extends StatelessWidget {
   final WordModel wordModel;

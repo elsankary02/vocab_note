@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
-import 'package:note_app/features/home/data/model/word_model.dart';
-import 'package:note_app/features/home/ui/word_details/widget/delete_dialog_widget.dart';
+import '../utils/extensions/extension.dart';
+import '../../features/home/data/model/word_model.dart';
+import '../../features/home/ui/word_details/widget/delete_dialog_widget.dart';
 
 class DefaultListTileDetails extends StatelessWidget {
   final String title, contentMsg, titleMsg;
