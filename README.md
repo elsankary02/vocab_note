@@ -6,10 +6,8 @@
 
 ## 🎨 App Screenshots
 
-<p align="center">
-  <img src="<img width="1280" height="1280" alt="WhatsApp Image 2026-08-01 at 4 09 50 PM" src="https://github.com/user-attachments/assets/60d0261e-cc4e-4e82-b0ce-66d25648e9f7" />
-" width="400" alt="VocabNote Preview">
-</p>
+![App Preview](<img width="1280" height="1280" alt="WhatsApp Image 2026-08-01 at 4 09 50 PM" src="https://github.com/user-attachments/assets/06bfcdf0-9626-4523-a1e9-ad3887b20e73" />
+)
 
 ---
 
