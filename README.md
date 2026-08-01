@@ -6,8 +6,7 @@
 
 ## 🎨 App Screenshots
 
-![App Preview](
-)
+![Image](https://github.com/user-attachments/assets/b0b0ff69-aa1d-4c08-93d3-ecfd5c4e726f)
 
 ---
 
