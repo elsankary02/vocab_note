@@ -11,15 +11,19 @@ class ReadDataCubit extends Cubit<ReadDataState> {
   ReadDataCubit() : super(ReadDataInitial());
 
   Box get box => Hive.box(AppString.wordsBox);
+
   SortedBy sortedBy = SortedBy.time;
+
   SortingType sortingType = SortingType.descending;
 
   void updateSortedBy(SortedBy sortedBy) {
     this.sortedBy = sortedBy;
+    getWords();
   }
 
   void updateSortingType(SortingType sortingType) {
     this.sortingType = sortingType;
+    getWords();
   }
 
   void getWords() {

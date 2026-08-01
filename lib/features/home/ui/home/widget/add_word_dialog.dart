@@ -52,7 +52,6 @@ class _AddWordDialogState extends State<AddWordDialog> {
       },
       builder: (context, state) {
         final h20 = context.h * 0.02;
-
         return AlertDialog(
           contentPadding: EdgeInsets.symmetric(horizontal: h20, vertical: h20),
           insetPadding: const EdgeInsets.symmetric(horizontal: 24),

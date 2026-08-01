@@ -50,5 +50,8 @@
   "delete_similar_word_title": "حذف الكلمة المشابهة",
   "delete_similar_word_confirmation": "هل أنت متأكد من رغبتك في حذف هذه الكلمة المشابهة؟ لا يمكنك التراجع عن هذا الإجراء.",
   "noExamplesYet": "لا توجد أمثلة مضافة بعد.",
-  "noSimilarWordsYet": "لا توجد كلمات مشابهة مضافة بعد."
+  "noSimilarWordsYet": "لا توجد كلمات مشابهة مضافة بعد.",
+  "filter": "ترتيب وتصفية",
+  "apply": "تطبيق",
+  "reset": "إعادة تعيين"
 }

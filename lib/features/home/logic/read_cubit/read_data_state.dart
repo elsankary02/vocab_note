@@ -17,3 +17,7 @@ final class ReadDataFailuer extends ReadDataState {
 
   ReadDataFailuer({required this.errMesssage});
 }
+
+final class UpdateSortedBy extends ReadDataState {}
+
+final class UpdateSortingType extends ReadDataState {}
