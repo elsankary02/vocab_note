@@ -6,7 +6,7 @@
 
 ## 🎨 App Screenshots
 
-![App Preview](<img width="1280" height="1280" alt="WhatsApp Image 2026-08-01 at 4 09 50 PM" src="https://github.com/user-attachments/assets/06bfcdf0-9626-4523-a1e9-ad3887b20e73" />
+![App Preview](
 )
 
 ---
