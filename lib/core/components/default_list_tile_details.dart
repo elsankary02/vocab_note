@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import '../utils/extensions/extension.dart';
+
 import '../../features/home/data/model/word_model.dart';
-import '../../features/home/ui/word_details/widget/delete_dialog_widget.dart';
+import '../utils/extensions/extension.dart';
+import 'default_delete_dialog.dart';
 
 class DefaultListTileDetails extends StatelessWidget {
   final String title, contentMsg, titleMsg;
@@ -21,8 +22,13 @@ class DefaultListTileDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      padding: EdgeInsets.only(
+        bottom: context.h * 0.015,
+        right: context.w * 0.03,
+        left: context.w * 0.03,
+      ),
       child: ListTile(
+        contentPadding: EdgeInsets.only(left: 10),
         shape: RoundedSuperellipseBorder(
           borderRadius: BorderRadius.circular(9),
           side: BorderSide(
@@ -31,17 +37,15 @@ class DefaultListTileDetails extends StatelessWidget {
           ),
         ),
         tileColor: context.surface,
-        leading: ReorderableDragStartListener(
-          index: index,
-          child: Icon(Icons.drag_indicator, color: context.primary),
-        ),
+        leading: Icon(Icons.drag_indicator, color: context.primary),
+
         title: Text(
           title,
+          maxLines: 5,
           style: context.textTheme.bodyLarge?.copyWith(
             fontWeight: FontWeight.w500,
             color: context.onSurface,
           ),
-          maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         trailing: IconButton(

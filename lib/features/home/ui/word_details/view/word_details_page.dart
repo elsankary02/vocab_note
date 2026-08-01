@@ -2,18 +2,18 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../widget/build_card_wrapper.dart';
-import '../widget/delete_dialog_widget.dart';
-import '../widget/example_list_builder.dart';
-import '../widget/similar_list_builder.dart';
 
+import '../../../../../core/components/default_delete_dialog.dart';
 import '../../../../../core/utils/extensions/extension.dart';
 import '../../../data/model/word_model.dart';
 import '../../../logic/read_cubit/read_data_cubit.dart';
 import '../../../logic/write_cubit/write_data_cubit.dart';
+import '../widget/build_card_wrapper.dart';
 import '../widget/custom_input_dialog_widget.dart';
+import '../widget/example_list_builder.dart';
 import '../widget/language_list_tile.dart';
 import '../widget/section_header_add_button.dart';
+import '../widget/similar_list_builder.dart';
 
 class WordDetailsPage extends StatefulWidget {
   final WordModel wordModel;
@@ -48,99 +48,103 @@ class _WordDetailsPageState extends State<WordDetailsPage> {
         ),
         actions: [IconBtnAction(wordModel: widget.wordModel)],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.h * 0.02,
-          vertical: context.h * 0.02,
-        ),
-        child: Column(
-          children: [
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: context.w * 0.02),
+
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
             //! 1. Word Main Section
-            BuildCardWrapper(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "word".tr(),
-                    style: context.textTheme.labelLarge?.copyWith(
-                      color: context.onSurface.withValues(alpha: 0.6),
-                      fontWeight: FontWeight.w500,
+            SliverToBoxAdapter(
+              child: BuildCardWrapper(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "word".tr(),
+                      style: context.textTheme.labelLarge?.copyWith(
+                        color: context.onSurface.withValues(alpha: 0.6),
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: context.h * 0.005),
-                  LanguageListTile(wordModel: widget.wordModel),
-                ],
+                    SizedBox(height: context.h * 0.005),
+                    LanguageListTile(wordModel: widget.wordModel),
+                  ],
+                ),
               ),
             ),
 
-            SizedBox(height: context.h * 0.02),
+            SliverToBoxAdapter(child: SizedBox(height: context.h * 0.02)),
 
             //! 2. Similar Words Section
-            BuildCardWrapper(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SectionHeaderAddButton(
-                    title: "similarWords".tr(),
-                    style: titleStyle,
-                    onTap: () => showDialog(
-                      context: context,
-                      builder: (context) {
-                        final writeCubit = context.read<WriteDataCubit>();
-                        final readCubit = context.read<ReadDataCubit>();
-                        return CustomInputDialogWidget(
-                          title: "add_similar".tr(),
-                          labelText: "new_similar_word".tr(),
+            SliverToBoxAdapter(
+              child: BuildCardWrapper(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SectionHeaderAddButton(
+                      title: "similarWords".tr(),
+                      style: titleStyle,
+                      onTap: () => showDialog(
+                        context: context,
+                        builder: (context) {
+                          final writeCubit = context.read<WriteDataCubit>();
+                          final readCubit = context.read<ReadDataCubit>();
+                          return CustomInputDialogWidget(
+                            title: "add_similar".tr(),
+                            labelText: "new_similar_word".tr(),
 
-                          onSubmit: (value) {
-                            writeCubit.updateText(text: value.trim());
-                            writeCubit.addSimilarWord(
-                              widget.wordModel.indexAtDatabase,
-                            );
-                            readCubit.getWords();
-                          },
-                        );
-                      },
+                            onSubmit: (value) {
+                              writeCubit.updateText(text: value.trim());
+                              writeCubit.addSimilarWord(
+                                widget.wordModel.indexAtDatabase,
+                              );
+                              readCubit.getWords();
+                            },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: context.h * 0.02),
+            SliverToBoxAdapter(child: SizedBox(height: context.h * 0.015)),
             SimilarListBuilder(wordModel: widget.wordModel),
-            SizedBox(height: context.h * 0.02),
 
             //! 3. Examples Section
-            BuildCardWrapper(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SectionHeaderAddButton(
-                    title: "examples".tr(),
-                    style: titleStyle,
-                    onTap: () => showDialog(
-                      context: context,
-                      builder: (context) {
-                        final writeCubit = context.read<WriteDataCubit>();
-                        final readCubit = context.read<ReadDataCubit>();
-                        return CustomInputDialogWidget(
-                          title: "add_example".tr(),
-                          labelText: "new_example".tr(),
-                          onSubmit: (value) {
-                            writeCubit.updateText(text: value.trim());
-                            writeCubit.addExample(
-                              widget.wordModel.indexAtDatabase,
-                            );
-                            readCubit.getWords();
-                          },
-                        );
-                      },
+            SliverToBoxAdapter(
+              child: BuildCardWrapper(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SectionHeaderAddButton(
+                      title: "examples".tr(),
+                      style: titleStyle,
+                      onTap: () => showDialog(
+                        context: context,
+                        builder: (context) {
+                          final writeCubit = context.read<WriteDataCubit>();
+                          final readCubit = context.read<ReadDataCubit>();
+                          return CustomInputDialogWidget(
+                            title: "add_example".tr(),
+                            labelText: "new_example".tr(),
+                            onSubmit: (value) {
+                              writeCubit.updateText(text: value.trim());
+                              writeCubit.addExample(
+                                widget.wordModel.indexAtDatabase,
+                              );
+                              readCubit.getWords();
+                            },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: context.h * 0.02),
+            SliverToBoxAdapter(child: SizedBox(height: context.h * 0.015)),
             ExampleListBuilder(wordModel: widget.wordModel),
           ],
         ),

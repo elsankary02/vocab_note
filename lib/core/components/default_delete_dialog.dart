@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import '../../../../../core/theme/app_colors.dart';
-import '../../../../../core/utils/extensions/extension.dart';
-import '../../../data/model/word_model.dart';
-import '../../home/widget/dialog_actions_row_widget.dart';
-import '../../home/widget/header_dialog_widget.dart';
+
+import '../../features/home/data/model/word_model.dart';
+import '../../features/home/ui/home/widget/dialog_actions_row_widget.dart';
+import '../../features/home/ui/home/widget/header_dialog_widget.dart';
+import '../theme/app_colors.dart';
+import '../utils/extensions/extension.dart';
 
 class DeleteDialogWidget extends StatelessWidget {
   final WordModel word;
@@ -21,9 +22,11 @@ class DeleteDialogWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final redColor = AppColors.btnRed;
-    final h20 = context.h * 0.02;
     return AlertDialog(
-      contentPadding: EdgeInsets.symmetric(horizontal: h20, vertical: h20),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: context.h * 0.03,
+        vertical: context.h * 0.02,
+      ),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24),
       elevation: 8,
       shape: RoundedRectangleBorder(

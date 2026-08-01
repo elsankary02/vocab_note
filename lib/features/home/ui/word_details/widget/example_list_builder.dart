@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../../core/components/default_list_tile_details.dart';
 import '../../../data/model/word_model.dart';
 import '../../../logic/read_cubit/read_data_cubit.dart';
@@ -19,9 +20,7 @@ class ExampleListBuilder extends StatelessWidget {
           final word = state.words.firstWhere(
             (e) => e.indexAtDatabase == wordModel.indexAtDatabase,
           );
-          return ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
+          return SliverList.builder(
             itemCount: word.examples.length,
             itemBuilder: (context, index) {
               return DefaultListTileDetails(
@@ -34,21 +33,20 @@ class ExampleListBuilder extends StatelessWidget {
                   final writeCubit = context.read<WriteDataCubit>();
                   final readCubit = context.read<ReadDataCubit>();
 
+
                   await writeCubit.deleteExample(
                     wordModel.indexAtDatabase,
                     index,
                   );
 
                   readCubit.getWords();
-
                   context.pop();
                 },
               );
             },
           );
         }
-
-        return const SizedBox();
+        return const SliverToBoxAdapter(child: SizedBox());
       },
     );
   }
