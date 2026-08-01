@@ -83,16 +83,17 @@ class _WordDetailsPageState extends State<WordDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SectionHeaderAddButton(
-                      title: "similarWords".tr(),
+                      title: "translations".tr(),
                       style: titleStyle,
                       onTap: () => showDialog(
+                        barrierDismissible: false,
                         context: context,
                         builder: (context) {
                           final writeCubit = context.read<WriteDataCubit>();
                           final readCubit = context.read<ReadDataCubit>();
                           return CustomInputDialogWidget(
-                            title: "add_similar".tr(),
-                            labelText: "new_similar_word".tr(),
+                            title: "add_translation".tr(),
+                            labelText: "new_translation".tr(),
 
                             onSubmit: (value) {
                               writeCubit.updateText(text: value.trim());
@@ -122,6 +123,7 @@ class _WordDetailsPageState extends State<WordDetailsPage> {
                       title: "examples".tr(),
                       style: titleStyle,
                       onTap: () => showDialog(
+                        barrierDismissible: false,
                         context: context,
                         builder: (context) {
                           final writeCubit = context.read<WriteDataCubit>();
@@ -169,16 +171,19 @@ class _IconBtnActionState extends State<IconBtnAction> {
 
     await writeCubit.deleteWord(widget.wordModel.indexAtDatabase);
 
-    readCubit.getWords();
+    if (!mounted) return;
 
     context.pop();
     context.pop();
+
+    readCubit.getWords();
   }
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: () => showDialog(
+        barrierDismissible: false,
         context: context,
         builder: (context) => DeleteDialogWidget(
           titleMsg: "delete_word_title".tr(),

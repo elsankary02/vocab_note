@@ -17,9 +17,15 @@ class ExampleListBuilder extends StatelessWidget {
     return BlocBuilder<ReadDataCubit, ReadDataState>(
       builder: (context, state) {
         if (state is ReadDataSuccess) {
-          final word = state.words.firstWhere(
+          final index = state.words.indexWhere(
             (e) => e.indexAtDatabase == wordModel.indexAtDatabase,
           );
+
+          if (index == -1) {
+            return const SliverToBoxAdapter(child: SizedBox.shrink());
+          }
+
+          final word = state.words[index];
           return SliverList.builder(
             itemCount: word.examples.length,
             itemBuilder: (context, index) {
@@ -32,7 +38,6 @@ class ExampleListBuilder extends StatelessWidget {
                 onSubmit: () async {
                   final writeCubit = context.read<WriteDataCubit>();
                   final readCubit = context.read<ReadDataCubit>();
-
 
                   await writeCubit.deleteExample(
                     wordModel.indexAtDatabase,

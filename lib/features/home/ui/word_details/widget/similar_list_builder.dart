@@ -17,9 +17,15 @@ class SimilarListBuilder extends StatelessWidget {
     return BlocBuilder<ReadDataCubit, ReadDataState>(
       builder: (context, state) {
         if (state is ReadDataSuccess) {
-          final word = state.words.firstWhere(
+          final index = state.words.indexWhere(
             (e) => e.indexAtDatabase == wordModel.indexAtDatabase,
           );
+
+          if (index == -1) {
+            return const SliverToBoxAdapter(child: SizedBox.shrink());
+          }
+
+          final word = state.words[index];
 
           return SliverList.builder(
             itemCount: word.similarWords.length,
@@ -28,8 +34,8 @@ class SimilarListBuilder extends StatelessWidget {
                 word: word,
                 title: word.similarWords[index],
                 index: index,
-                titleMsg: "delete_similar_word_title".tr(),
-                contentMsg: "delete_similar_word_confirmation".tr(),
+                titleMsg: "delete_translation_title".tr(),
+                contentMsg: "delete_translation_confirmation".tr(),
                 onSubmit: () async {
                   final writeCubit = context.read<WriteDataCubit>();
                   final readCubit = context.read<ReadDataCubit>();

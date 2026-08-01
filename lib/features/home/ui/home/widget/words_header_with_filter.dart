@@ -20,7 +20,7 @@ class WordsHeaderWithFilter extends StatelessWidget {
             "VocabNote",
             style: context.textTheme.titleLarge?.copyWith(
               fontFamily: AppString.pacifico,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: context.onSurface,
             ),
           ),

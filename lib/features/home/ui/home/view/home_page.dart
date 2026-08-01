@@ -25,8 +25,11 @@ class HomePage extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () =>
-            showDialog(context: context, builder: (context) => AddWordDialog()),
+        onPressed: () => showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => AddWordDialog(),
+        ),
         shape: const CircleBorder(),
         backgroundColor: AppColors.primary,
         child: const Icon(Icons.add, color: AppColors.white, size: 24),

@@ -4,54 +4,57 @@
   "wordDetails": "تفاصيل الكلمة",
   "word": "الكلمة",
   "newWord": "كلمة جديدة",
-  "similarWords": "كلمات مشابهة",
-  "examples": "أمثلة",
+
+  "translations": "الترجمات",
+  "new_translation": "ترجمة جديدة",
+  "add_translation": "إضافة ترجمة",
+
+  "examples": "الأمثلة",
+  "new_example": "مثال جديد",
+  "add_example": "إضافة مثال",
+
   "language": "اللغة",
   "arabic": "العربية",
   "english": "الإنجليزية",
   "all": "الكل",
+
   "sortedBy": "الترتيب حسب",
   "time": "الوقت",
   "wordLength": "طول الكلمة",
   "sortingType": "نوع الترتيب",
   "ascending": "تصاعدي",
   "descending": "تنازلي",
-  "Test": "اختبار",
+
   "addNewWord": "إضافة كلمة جديدة",
   "selectColor": "اختر لون الفئة:",
   "selectLanguage": "اختر لغة الفئة:",
   "enterWord": "أدخل كلمة جديدة",
+
   "done": "تم",
   "cancel": "إلغاء",
+  "delete": "حذف",
+  "apply": "تطبيق",
+  "reset": "إعادة تعيين",
+  "filter": "ترتيب وتصفية",
 
   "wordRequired": "من فضلك أدخل كلمة",
   "wordTooShort": "يجب أن تحتوي الكلمة على حرفين على الأقل",
   "field_required": "هذا الحقل مطلوب",
   "min_length_error": "يجب أن يحتوي النص على حرفين على الأقل",
 
-  "similar_words": "الكلمات المشابهة",
-  "new_similar_word": "كلمة مشابهة جديدة",
-  "add_similar": "إضافة كلمة مشابهة",
-
-  "new_example": "مثال جديد",
-  "add_example": "إضافة مثال",
-
   "emptyWordsMessage": "أضف كلمتك الأولى.\nطوّر حصيلتك اللغوية.",
   "noWordsFound": "لا توجد كلمات مضافة بعد",
   "addFirstWordHint": "اضغط على زر (+) في الأسفل للبدء في إضافة وتنظيم مفرداتك.",
 
-  "delete": "حذف",
   "delete_word_title": "حذف الكلمة",
   "delete_word_confirmation": "هل أنت متأكد من رغبتك في حذف كلمة \"{word}\"؟ لا يمكنك التراجع عن هذا الإجراء.",
+
+  "delete_translation_title": "حذف الترجمة",
+  "delete_translation_confirmation": "هل أنت متأكد من رغبتك في حذف هذه الترجمة؟ لا يمكنك التراجع عن هذا الإجراء.",
 
   "delete_example_title": "حذف المثال",
   "delete_example_confirmation": "هل أنت متأكد من رغبتك في حذف هذا المثال؟ لا يمكنك التراجع عن هذا الإجراء.",
 
-  "delete_similar_word_title": "حذف الكلمة المشابهة",
-  "delete_similar_word_confirmation": "هل أنت متأكد من رغبتك في حذف هذه الكلمة المشابهة؟ لا يمكنك التراجع عن هذا الإجراء.",
-  "noExamplesYet": "لا توجد أمثلة مضافة بعد.",
-  "noSimilarWordsYet": "لا توجد كلمات مشابهة مضافة بعد.",
-  "filter": "ترتيب وتصفية",
-  "apply": "تطبيق",
-  "reset": "إعادة تعيين"
+  "noTranslationsYet": "لا توجد ترجمات مضافة بعد.",
+  "noExamplesYet": "لا توجد أمثلة مضافة بعد."
 }

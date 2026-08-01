@@ -51,6 +51,8 @@ class DefaultListTileDetails extends StatelessWidget {
         trailing: IconButton(
           onPressed: () => showDialog(
             context: context,
+            barrierDismissible: false,
+
             builder: (context) => DeleteDialogWidget(
               word: word,
               onSubmit: onSubmit,

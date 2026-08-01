@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+
 import '../utils/constants/app_lotties.dart';
 import '../utils/extensions/extension.dart';
 

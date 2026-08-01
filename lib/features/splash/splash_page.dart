@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+
 import '../../core/router/router.dart';
 import '../../core/router/routes.dart';
+import '../../core/utils/constants/app_images.dart';
 import '../../core/utils/constants/app_lotties.dart';
 import '../../core/utils/constants/app_string.dart';
-
-import '../../core/utils/constants/app_images.dart';
 import '../../core/utils/extensions/extension.dart';
 
 class SplashPage extends StatefulWidget {
@@ -60,7 +60,7 @@ class _SplashPageState extends State<SplashPage> {
                   "VocabNote",
                   textAlign: TextAlign.center,
                   style: context.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     fontFamily: AppString.pacifico,
                     color: context.onSurface,
                   ),

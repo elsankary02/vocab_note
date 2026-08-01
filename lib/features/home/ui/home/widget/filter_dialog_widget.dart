@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:note_app/core/enums/enums.dart';
-import 'package:note_app/core/utils/extensions/extension.dart';
-import 'package:note_app/features/home/logic/read_cubit/read_data_cubit.dart';
-import 'package:note_app/features/home/ui/home/widget/header_dialog_widget.dart';
+
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/utils/extensions/extension.dart';
+import '../../../logic/read_cubit/read_data_cubit.dart';
+import 'header_dialog_widget.dart';
 
 class FilterDialogWidget extends StatefulWidget {
   const FilterDialogWidget({super.key});
