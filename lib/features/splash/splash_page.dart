@@ -4,7 +4,6 @@ import 'package:lottie/lottie.dart';
 
 import '../../core/router/router.dart';
 import '../../core/router/routes.dart';
-import '../../core/utils/constants/app_images.dart';
 import '../../core/utils/constants/app_lotties.dart';
 import '../../core/utils/constants/app_string.dart';
 import '../../core/utils/extensions/extension.dart';
@@ -21,12 +20,6 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     _navigateDelayed();
     super.initState();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    precacheImage(const AssetImage(AppImages.vocabNoteNativeSplash), context);
   }
 
   void _navigateDelayed() async {
