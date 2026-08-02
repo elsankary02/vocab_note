@@ -1,17 +1,45 @@
-# note_app
+# VocabNote 📚🖊️
 
-A new Flutter project.
+**VocabNote** is a clean, intuitive, and feature-rich offline vocabulary app built with **Flutter**. It helps users expand their vocabulary by making it simple to store, organize, and review words, translations, and usage examples—all stored locally on device using **Hive**.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🎨 App Screenshots
 
-A few resources to get you started if this is your first Flutter project:
+![Image](https://github.com/user-attachments/assets/b0b0ff69-aa1d-4c08-93d3-ecfd5c4e726f)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## ✨ Key Features
+
+* **⚡ Lightweight & Fast:** Powered by **Hive**, a super-fast local NoSQL database written in pure Dart.
+* **📱 Offline First:** All vocabulary data is stored locally—no internet connection required.
+* **🌙 Dynamic Themes:** Full support for both **Light Theme** and **Dark Theme** for a comfortable reading experience in any environment.
+* **🌐 Multi-Language Support:** Integrated with `easy_localization` for seamless internationalization and multi-language support (including RTL support for languages like Arabic).
+* **📝 Rich Word Details:** Add multiple translations and contextual usage examples for every word entry.
+* **🔄 Sorting & Filtering:** Organize your word list by **Time Added** or **Word Length** in **Ascending** or **Descending** order.
+* **🧩 Interactive UI:** Easily reorder, edit, or remove individual translations and examples within word details.
+
+---
+
+## 🛠️ Tech Stack & Packages
+
+* **Framework:** [Flutter](https://flutter.dev/)
+* **Language:** [Dart](https://dart.dev/)
+* **Local Database:** [Hive](https://pub.dev/packages/hive) & [Hive Flutter](https://pub.dev/packages/hive_flutter)
+* **Localization:** [easy_localization](https://pub.dev/packages/easy_localization)
+
+---
+
+## 📦 Getting Started
+
+### Prerequisites
+
+* [Flutter SDK](https://docs.flutter.dev/get-started/install) (latest stable version)
+* An IDE such as [VS Code](https://code.visualstudio.com/) or [Android Studio](https://developer.android.com/studio) with Flutter plugins installed.
+
+### Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/elsankary02/vocabulary_note.git](https://github.com/elsankary02/vocabulary_note.git)
