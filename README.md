@@ -5,9 +5,9 @@
 
 **A Personal Vocabulary Organizer Built with Flutter**
 
-Save, organize, and review your vocabulary in one place. Add words, manage translations, and write usage examples — all stored locally on your device.
+Save, organize, and manage your vocabulary in one place. Add new words, keep their translations, and write example sentences — all stored locally on your device.
 
-![Flutter](https://img.shields.io/badge/Flutter-Dart%203.12.2-02569B?logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.12.2-02569B?logo=flutter&logoColor=white)
 ![State Management](https://img.shields.io/badge/State%20Management-Cubit-blue)
 ![Local Storage](https://img.shields.io/badge/Local%20Storage-Hive-orange)
 ![Localization](https://img.shields.io/badge/Localization-Arabic%20%7C%20English-green)
@@ -20,7 +20,7 @@ Save, organize, and review your vocabulary in one place. Add words, manage trans
 
 <div align="center">
 
-![VocabNote App Screenshot](https://github.com/user-attachments/assets/b0b0ff69-aa1d-4c08-93d3-ecfd5c4e726f)
+![VocabNote App Showcase](assets/images/vocabnote-showcase.png)
 
 </div>
 
