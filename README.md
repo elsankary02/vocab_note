@@ -7,7 +7,7 @@
 
 Save, organize, and manage your vocabulary in one place. Add new words, keep their translations, and write example sentences — all stored locally on your device.
 
-![Flutter](https://img.shields.io/badge/Flutter-Dart%20%5E3.12.2-02569B?logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Dart%20SDK%20%5E3.12.2-02569B?logo=flutter&logoColor=white)
 ![State Management](https://img.shields.io/badge/State%20Management-Cubit-blue)
 ![Local Storage](https://img.shields.io/badge/Local%20Storage-Hive-orange)
 ![Localization](https://img.shields.io/badge/Localization-Arabic%20%7C%20English-green)
@@ -27,7 +27,7 @@ Save, organize, and manage your vocabulary in one place. Add new words, keep the
 ## ✨ Features
 
 - **Vocabulary Management:** Add and delete vocabulary entries.
-- **Translations:** Add and remove multiple translations for each word.
+- **Translations:** Add and remove multiple related words (translations) for each vocabulary entry.
 - **Usage Examples:** Save multiple example sentences for every word.
 - **Flexible Sorting:** Organize words by insertion order or word length.
 - **Ascending & Descending Order:** Choose the sorting direction.
